@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Toy-Maker: Thanksgiving Bio-Fuel</title>
+  <link rel="stylesheet" href="elf-farts.css">
+</head>
+<body>
+
+  <header>
+    <div class="stat-box">
+      <div class="stat-label">Toys Built</div>
+      <div class="stat-val" id="score-val">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Combo</div>
+      <div class="stat-val" id="combo-val">1x</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Shift Time</div>
+      <div class="stat-val" id="time-val">60s</div>
+    </div>
+    <button id="pause-btn" title="Pause Game (P or Esc)">⏸ PAUSE</button>
+  </header>
+
+  <div id="arena">
+    <div id="stink-overlay">
+      <h2>🤢 BLOWOUT! 💨</h2>
+      <p>Too much turkey pressure! Airing out the workshop...</p>
+    </div>
+
+    <div id="pause-overlay">
+      <h2>⏸ WORKSHOP PAUSED</h2>
+      <p>Take a breather—the elves are holding it in.</p>
+      <button id="resume-btn">▶ RESUME SHIFT</button>
+    </div>
+
+    <div id="conveyor">
+      <div class="stat-label" style="margin-bottom: 6px;">Toy Assembly Line</div>
+      <div class="belt-track" id="belt-track">🎁 🧸 🚂</div>
+    </div>
+
+    <div id="stations">
+      <!-- Station 0 -->
+      <div class="station selected" id="station-0">
+        <div class="spicy-badge">🌶️ SPICY STUFFING (2X SPEED)</div>
+        <div class="elf-container"><span class="elf" id="elf-0">🧝</span></div>
+        <div class="meter-wrap">
+          <div class="sweet-spot"></div>
+          <div class="meter-fill" id="meter-0"></div>
+        </div>
+        <button class="vent-btn" data-id="0">HOLD [SPACE] TO AIM</button>
+        <div class="key-hint">◀ ▶ Arrows to Switch</div>
+      </div>
+
+      <!-- Station 1 -->
+      <div class="station" id="station-1">
+        <div class="spicy-badge">🌶️ SPICY STUFFING (2X SPEED)</div>
+        <div class="elf-container"><span class="elf" id="elf-1">🧝‍♀️</span></div>
+        <div class="meter-wrap">
+          <div class="sweet-spot"></div>
+          <div class="meter-fill" id="meter-1"></div>
+        </div>
+        <button class="vent-btn" data-id="1">HOLD [SPACE] TO AIM</button>
+        <div class="key-hint">◀ ▶ Arrows to Switch</div>
+      </div>
+
+      <!-- Station 2 -->
+      <div class="station" id="station-2">
+        <div class="spicy-badge">🌶️ SPICY STUFFING (2X SPEED)</div>
+        <div class="elf-container"><span class="elf" id="elf-2">🧝‍♂️</span></div>
+        <div class="meter-wrap">
+          <div class="sweet-spot"></div>
+          <div class="meter-fill" id="meter-2"></div>
+        </div>
+        <button class="vent-btn" data-id="2">HOLD [SPACE] TO AIM</button>
+        <div class="key-hint">◀ ▶ Arrows to Switch</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div class="modal-card">
+      <h1>🦃 Turbo Toy-Maker 💨</h1>
+      <p>Mrs. Claus's Thanksgiving turkey gave the elves <strong>serious bio-fuel</strong>. Hook them up to the assembly line!</p>
+      <p><strong>CONTROLS:</strong><br>
+      1. Use <strong>Left / Right Arrows (◀ ▶)</strong> to select an elf.<br>
+      2. <strong>HOLD [SPACEBAR]</strong> to compress gas, then <strong>RELEASE</strong> inside the <strong>Green Sweet Spot</strong>!<br>
+      3. Press <strong>[P]</strong> or <strong>[Esc]</strong> anytime to pause.</p>
+      <button id="start-btn">START SHIFT</button>
+    </div>
+  </div>
+
+ <script src="elf-farts.js"></script>
+</body>
+</html>
