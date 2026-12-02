@@ -1,0 +1,137 @@
+
+<div class="metallic-base"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-gold-aura" id="cursorGold"></div>
+<canvas id="snow-canvas"></canvas>
+
+<!-- Top-Right Sparkling Snowflake Hamburger Menu -->
+<nav class="snowflake-nav" id="snowflakeNav">
+  <button
+    class="snowflake-btn"
+    id="snowflakeBtn"
+    aria-label="Open Christmas Menu"
+    aria-expanded="false"
+  >
+    <!-- Crisp Geometric SVG Snowflake with Sparkle Nodes -->
+    <svg class="snowflake-icon" viewBox="0 0 100 100" fill="none">
+      <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+        <!-- Main 6 spokes -->
+        <line x1="50" y1="8" x2="50" y2="92" />
+        <line x1="13.6" y1="29" x2="86.4" y2="71" />
+        <line x1="13.6" y1="71" x2="86.4" y2="29" />
+        <!-- Outer chevron branches -->
+        <polyline points="40,20 50,30 60,20" />
+        <polyline points="40,80 50,70 60,80" />
+        <polyline points="20,42 32,40 28,28" />
+        <polyline points="80,58 68,60 72,72" />
+        <polyline points="28,72 32,60 20,58" />
+        <polyline points="72,28 68,40 80,42" />
+      </g>
+      <!-- Center diamond -->
+      <polygon points="50,41 59,50 50,59 41,50" fill="currentColor" opacity="0.85" />
+      <!-- Sparkle tips -->
+      <circle cx="50" cy="8" r="3" fill="#fff3b0" />
+      <circle cx="50" cy="92" r="3" fill="#fff3b0" />
+      <circle cx="13.6" cy="29" r="3" fill="#fff3b0" />
+      <circle cx="86.4" cy="71" r="3" fill="#fff3b0" />
+      <circle cx="13.6" cy="71" r="3" fill="#fff3b0" />
+      <circle cx="86.4" cy="29" r="3" fill="#fff3b0" />
+    </svg>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✦</span>
+    <span class="sparkle s3">•</span>
+  </button>
+
+  <!-- Candy-Cane Bordered Dropdown -->
+  <div class="candycane-dropdown" id="candycaneMenu">
+    <div class="dropdown-inner">
+      <div class="menu-title">🎄 North Pole Menu</div>
+      <button class="menu-link active" data-view="view-wall">
+        <span>🧱</span> Fam Wall
+      </button>
+      <button class="menu-link" data-view="view-madlib">
+        <span>📜</span> Xmas Mad-Lib Poem / Song
+      </button>
+      <button class="menu-link" data-view="view-elffarts">
+        <span>💨</span> Elf Farts Game
+      </button>
+      <button class="menu-link" data-view="view-ringtoss">
+        <span>🦌</span> Reindeer Ring Toss
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Upper Stage (Switches when you click menu links) -->
+<main class="stage-container">
+  <section class="view-panel active" id="view-wall">
+    <h1>Season's Greetings</h1>
+    <p>Move your cursor across the screen &amp; sign the family wall below</p>
+  </section>
+
+  <section class="view-panel" id="view-madlib">
+    <h1>Xmas Mad-Lib Poem / Song</h1>
+    <p>Coming next: Fill in funny family words to generate a holiday verse!</p>
+  </section>
+
+  <section class="view-panel" id="view-elffarts">
+    <div class="candycane-card">
+      <div class="card-inner">
+        <h1>💨 Elf Farts Game</h1>
+        <p>Power up the toy factory with holiday gas! Ready to launch in a full-screen window?</p>
+        <a
+          href="elf-farts.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="play-game-btn"
+        >
+          Play Elf Farts Game 🚀
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="view-panel" id="view-ringtoss">
+    <h1>Reindeer Ring Toss</h1>
+    <p>Coming next: Land glowing rings on Rudolph's antlers!</p>
+  </section>
+</main>
+
+<!-- Footer Xmas Wall & Netlify Form -->
+<footer class="xmas-footer">
+  <div class="wall-stage" id="wallStage"></div>
+
+  <form
+    class="sign-form"
+    id="signForm"
+    name="xmas-wall"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    autocomplete="off"
+  >
+    <input type="hidden" name="form-name" value="xmas-wall" />
+    <p style="display: none;">
+      <label>Don’t fill this out: <input name="bot-field" /></label>
+    </p>
+
+    <input
+      type="text"
+      id="signerName"
+      name="name"
+      placeholder="Your Name"
+      maxlength="22"
+      required
+    />
+    <input
+      type="text"
+      id="signerMsg"
+      name="message"
+      placeholder="Short Xmas message..."
+      maxlength="65"
+      required
+    />
+    <button type="submit">Sign Wall ✨</button>
+  </form>
+</footer>

@@ -1,0 +1,284 @@
+// --- 0. FAMILY SIGNATURES & LOCK DATE ---
+const familySignatures = [
+  { name: "Santa 🎅", msg: "Ho Ho Ho! Merry Christmas to the whole fam!" },
+  { name: "The Elves", msg: "Sign the wall below to leave your holiday cheer!" }
+];
+
+// Locks automatically at midnight as December 26 ends (Dec 27, 2026 00:00:00)
+const WALL_LOCK_DATE = new Date(2026, 11, 27, 0, 0, 0);
+const isWallLocked = () => new Date() >= WALL_LOCK_DATE;
+
+// --- 1. SNOWFLAKE MENU & VIEW SWITCHER ---
+const snowflakeNav = document.getElementById("snowflakeNav");
+const snowflakeBtn = document.getElementById("snowflakeBtn");
+const menuLinks = document.querySelectorAll(".menu-link");
+const viewPanels = document.querySelectorAll(".view-panel");
+
+snowflakeBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const isOpen = snowflakeNav.classList.toggle("open");
+  snowflakeBtn.setAttribute("aria-expanded", isOpen);
+});
+
+// Close dropdown when clicking anywhere outside the menu
+document.addEventListener("click", (e) => {
+  if (!snowflakeNav.contains(e.target)) {
+    snowflakeNav.classList.remove("open");
+    snowflakeBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+// Switch active stage panel when a menu item is clicked
+menuLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    const targetId = link.getAttribute("data-view");
+
+    menuLinks.forEach((btn) => btn.classList.remove("active"));
+    link.classList.add("active");
+
+    viewPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === targetId);
+    });
+
+    snowflakeNav.classList.remove("open");
+    snowflakeBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// --- 2. SMOOTH CURSOR GLOW TRACKING ---
+const root = document.documentElement;
+let targetX = window.innerWidth / 2;
+let targetY = window.innerHeight / 2;
+let currentX = targetX;
+let currentY = targetY;
+
+window.addEventListener("mousemove", (e) => {
+  targetX = e.clientX;
+  targetY = e.clientY;
+});
+
+window.addEventListener("touchmove", (e) => {
+  if (e.touches.length > 0) {
+    targetX = e.touches[0].clientX;
+    targetY = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+function updateGlow() {
+  currentX += (targetX - currentX) * 0.12;
+  currentY += (targetY - currentY) * 0.12;
+
+  root.style.setProperty("--x", `${currentX}px`);
+  root.style.setProperty("--y", `${currentY}px`);
+  requestAnimationFrame(updateGlow);
+}
+updateGlow();
+
+// --- 3. LAYERED TRANSLUCENT SILVER-WHITE SNOWFLAKES ---
+const canvas = document.getElementById("snow-canvas");
+const ctx = canvas.getContext("2d");
+
+let width = (canvas.width = window.innerWidth);
+let height = (canvas.height = window.innerHeight);
+
+window.addEventListener("resize", () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const layers = [
+  { count: 65, sizeMin: 1.2, sizeMax: 2.4, speedMin: 0.35, speedMax: 0.7, alpha: 0.35, drift: 0.3 },
+  { count: 40, sizeMin: 2.5, sizeMax: 4.5, speedMin: 0.8,  speedMax: 1.4, alpha: 0.6,  drift: 0.6 },
+  { count: 20, sizeMin: 4.8, sizeMax: 7.5, speedMin: 1.5,  speedMax: 2.3, alpha: 0.85, drift: 1.0 }
+];
+
+const snowflakes = [];
+
+class Snowflake {
+  constructor(layer) {
+    this.layer = layer;
+    this.reset(true);
+  }
+
+  reset(initial = false) {
+    this.x = Math.random() * width;
+    this.y = initial ? Math.random() * height : -15;
+    this.radius = this.layer.sizeMin + Math.random() * (this.layer.sizeMax - this.layer.sizeMin);
+    this.speedY = this.layer.speedMin + Math.random() * (this.layer.speedMax - this.layer.speedMin);
+    this.angle = Math.random() * Math.PI * 2;
+    this.spin = (Math.random() - 0.5) * 0.02;
+    this.swaySpeed = 0.01 + Math.random() * 0.015;
+    this.swayOffset = Math.random() * Math.PI * 2;
+    this.isCrystal = this.radius > 4.2;
+  }
+
+  update() {
+    this.y += this.speedY;
+    this.swayOffset += this.swaySpeed;
+    this.x += Math.sin(this.swayOffset) * this.layer.drift;
+    this.angle += this.spin;
+
+    if (this.y > height + 15) this.reset();
+    if (this.x > width + 15) this.x = -15;
+    if (this.x < -15) this.x = width + 15;
+  }
+
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle);
+
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.radius);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${this.layer.alpha})`);
+    grad.addColorStop(0.55, `rgba(226, 236, 245, ${this.layer.alpha * 0.75})`);
+    grad.addColorStop(1, "rgba(200, 215, 230, 0)");
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (this.isCrystal) {
+      ctx.strokeStyle = `rgba(240, 248, 255, ${this.layer.alpha * 0.55})`;
+      ctx.lineWidth = 0.9;
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(-this.radius * 1.1, 0);
+        ctx.lineTo(this.radius * 1.1, 0);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+}
+
+layers.forEach((layer) => {
+  for (let i = 0; i < layer.count; i++) {
+    snowflakes.push(new Snowflake(layer));
+  }
+});
+
+function animateSnow() {
+  ctx.clearRect(0, 0, width, height);
+  for (const flake of snowflakes) {
+    flake.update();
+    flake.draw();
+  }
+  requestAnimationFrame(animateSnow);
+}
+animateSnow();
+
+// --- 4. FLOATING FOOTER XMAS WALL & NETLIFY SUBMISSION ---
+const wallStage = document.getElementById("wallStage");
+const signForm = document.getElementById("signForm");
+const signerName = document.getElementById("signerName");
+const signerMsg = document.getElementById("signerMsg");
+
+const floatingNotes = [];
+
+function createFloatingNote(name, msg) {
+  const el = document.createElement("div");
+  el.className = "wall-note";
+
+  const nameEl = document.createElement("span");
+  nameEl.className = "note-name";
+  nameEl.textContent = name;
+
+  const msgEl = document.createElement("span");
+  msgEl.className = "note-msg";
+  msgEl.textContent = msg;
+
+  el.appendChild(nameEl);
+  el.appendChild(msgEl);
+  wallStage.appendChild(el);
+
+  const stageRect = wallStage.getBoundingClientRect();
+  const noteRect = el.getBoundingClientRect();
+
+  const maxX = Math.max(20, stageRect.width - noteRect.width - 20);
+  const maxY = Math.max(10, stageRect.height - noteRect.height - 10);
+
+  floatingNotes.push({
+    el,
+    x: Math.random() * maxX,
+    y: Math.random() * maxY,
+    vx: (Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random() * 0.35),
+    vy: (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.2)
+  });
+}
+
+function animateWallNotes() {
+  const stageRect = wallStage.getBoundingClientRect();
+
+  for (const note of floatingNotes) {
+    const noteRect = note.el.getBoundingClientRect();
+    note.x += note.vx;
+    note.y += note.vy;
+
+    if (note.x <= 8) {
+      note.x = 8;
+      note.vx *= -1;
+    } else if (note.x + noteRect.width >= stageRect.width - 8) {
+      note.x = Math.max(8, stageRect.width - noteRect.width - 8);
+      note.vx *= -1;
+    }
+
+    if (note.y <= 4) {
+      note.y = 4;
+      note.vy *= -1;
+    } else if (note.y + noteRect.height >= stageRect.height - 4) {
+      note.y = Math.max(4, stageRect.height - noteRect.height - 4);
+      note.vy *= -1;
+    }
+
+    note.el.style.transform = `translate3d(${note.x}px, ${note.y}px, 0)`;
+  }
+
+  requestAnimationFrame(animateWallNotes);
+}
+
+const localNotes = JSON.parse(localStorage.getItem("xmasFamilyWall") || "[]");
+[...familySignatures, ...localNotes].forEach((item) => {
+  createFloatingNote(item.name, item.msg);
+});
+animateWallNotes();
+
+function applyWallLockState() {
+  if (!isWallLocked()) return;
+
+  const lockedBadge = document.createElement("div");
+  lockedBadge.className = "wall-locked-badge";
+  lockedBadge.textContent = "🎄 The 2026 Family Xmas Wall is now sealed ✨";
+  signForm.replaceWith(lockedBadge);
+}
+
+applyWallLockState();
+
+signForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (isWallLocked()) {
+    applyWallLockState();
+    return;
+  }
+
+  const name = signerName.value.trim();
+  const msg = signerMsg.value.trim();
+  if (!name || !msg) return;
+
+  createFloatingNote(name, msg);
+
+  localNotes.push({ name, msg });
+  localStorage.setItem("xmasFamilyWall", JSON.stringify(localNotes));
+
+  const formData = new FormData(signForm);
+  fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(formData).toString()
+  }).catch(() => {});
+
+  signerName.value = "";
+  signerMsg.value = "";
+});
