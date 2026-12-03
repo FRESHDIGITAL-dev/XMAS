@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleigh Rescue: Bio-Thrust Flight</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="stat-box">
+      <div class="stat-label">Reindeer</div>
+      <div class="stat-val" id="reindeer-val">0 / 9</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Stability</div>
+      <div class="stat-val" id="stability-val">Low (Twitchy)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Sleigh Hull</div>
+      <div class="stat-val" id="hull-val">100%</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Time</div>
+      <div class="stat-val" id="timer-val">0.0s</div>
+    </div>
+    <button id="pause-btn" title="Pause (P or Esc)">PAUSE</button>
+  </header>
+
+
+  <div id="game-wrap">
+    <canvas id="gameCanvas" width="800" height="460"></canvas>
+
+    <div id="pause-overlay">
+      <h2>SLEIGH HOVERING</h2>
+      <p>Santa is holding it in...</p>
+      <button id="resume-btn">RESUME FLIGHT</button>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div class="modal-card">
+      <h1>Sleigh Rescue</h1>
+      <p>All 9 reindeer ate Mrs. Claus's turkey and are stranded across the North Pole!</p>
+      <p><strong>FLIGHT CONTROLS:</strong><br>
+      • <strong>HOLD [SPACE] / [UP]:</strong> Steady fart thrust for smooth, stable flight.<br>
+      • <strong>QUICK TAPS:</strong> Gives short hops, but makes the sleigh <strong>wobbly & prone to crashes</strong>!<br>
+      • Land gently on <strong>Glowing Pads</strong> to hitch reindeer (more reindeer = steadier sleigh, though sick ones still wobble!).<br>
+      • Grab <strong>Peppermints</strong> to cure sickness & repair hull damage.</p>
+      <button id="start-btn" type="button">LAUNCH SLEIGH (OR PRESS SPACE)</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
