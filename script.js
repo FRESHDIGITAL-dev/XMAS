@@ -282,3 +282,104 @@ signForm.addEventListener("submit", (e) => {
   signerName.value = "";
   signerMsg.value = "";
 });
+// --- 5. XMAS MAD-LIB POEM / SONG BUILDER ---
+const madlibForm = document.getElementById("madlibForm");
+const madlibResult = document.getElementById("madlibResult");
+const madlibResultTitle = document.getElementById("madlibResultTitle");
+const madlibPoemText = document.getElementById("madlibPoemText");
+const randomMadlibBtn = document.getElementById("randomMadlibBtn");
+const copyPoemBtn = document.getElementById("copyPoemBtn");
+const resetMadlibBtn = document.getElementById("resetMadlibBtn");
+
+if (madlibForm) {
+  const randomWordBank = {
+    names: ["Uncle Lou", "Grandma", "Rudolph", "Cousin Vinny", "Frosty", "The Grinch"],
+    adjs: ["greasy", "sparkly", "soggy", "feral", "turbo-charged", "wobbly"],
+    foods: ["eggnog", "fruitcake", "mashed potatoes", "candy canes", "burnt gingerbread"],
+    nouns: ["leaf blower", "disco ball", "rubber chicken", "velvet tracksuit", "air fryer"],
+    verbs: ["breakdancing", "moonwalking", "yodeling", "sneezing", "beatboxing"],
+    sounds: ["SKRRRT!", "KABOOM!", "HO-HO-SHEESH!", "SPLAT!", "DING-DONG!"]
+  };
+
+  randomMadlibBtn.addEventListener("click", () => {
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    document.getElementById("mlName").value = pick(randomWordBank.names);
+    document.getElementById("mlAdj").value = pick(randomWordBank.adjs);
+    document.getElementById("mlFood").value = pick(randomWordBank.foods);
+    document.getElementById("mlNoun").value = pick(randomWordBank.nouns);
+    document.getElementById("mlVerb").value = pick(randomWordBank.verbs);
+    document.getElementById("mlSound").value = pick(randomWordBank.sounds);
+  });
+
+  function esc(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return `<span class="hl">${div.innerHTML}</span>`;
+  }
+
+  madlibForm.addEventListener("submit", (e) => {
+    e.preventDefault(); // Stops the page from reloading!
+
+    const theme = document.getElementById("madlibTheme").value;
+    const name = esc(document.getElementById("mlName").value.trim());
+    const adj = esc(document.getElementById("mlAdj").value.trim());
+    const food = esc(document.getElementById("mlFood").value.trim());
+    const noun = esc(document.getElementById("mlNoun").value.trim());
+    const verb = esc(document.getElementById("mlVerb").value.trim());
+    const sound = esc(document.getElementById("mlSound").value.trim());
+
+    let title = "";
+    let verseHTML = "";
+
+    if (theme === "rap") {
+      title = "🎤 North Pole Cypher";
+      verseHTML = `
+        Yo, step in the sleigh, it's ${name} on the mic,<br>
+        Feeling super ${adj} on a snowy winter night.<br>
+        Pass the ${food} round the table while the speakers go ${sound}<br>
+        Santa dropped a ${noun} when he slid down the block.<br>
+        Whole fam ${verb} by the Christmas tree lights,<br>
+        North Pole legends—yeah, we owning the night!
+      `;
+    } else if (theme === "classic") {
+      title = "📖 Twas the Night Before Xmas";
+      verseHTML = `
+        'Twas the night before Christmas, and all through the house,<br>
+        Not a creature was ${verb}, not even a mouse.<br>
+        When out on the roof there arose such a ${sound}<br>
+        That ${name} jumped up with a ${adj} new ${noun}!<br>
+        Santa tumbled down smelling strongly of ${food},<br>
+        And shouted, "Merry Christmas—this party is good!"
+      `;
+    } else {
+      title = "🔔 Jingle Bell Remix";
+      verseHTML = `
+        Dashing through the snow, in a ${adj} open sleigh,<br>
+        ${name} is ${verb} all the way—${sound}<br>
+        Bells on bobtails ring, making spirits bright,<br>
+        What fun it is to eat ${food} and wave a ${noun} tonight!<br>
+        Oh! Jingle bells, jingle bells, jingle all the way!
+      `;
+    }
+
+    madlibResultTitle.textContent = title;
+    madlibPoemText.innerHTML = verseHTML;
+
+    madlibForm.classList.add("hidden");
+    madlibResult.classList.remove("hidden");
+  });
+
+  copyPoemBtn.addEventListener("click", () => {
+    const plainText = `${madlibResultTitle.textContent}\n\n${madlibPoemText.innerText}`;
+    navigator.clipboard.writeText(plainText).then(() => {
+      const original = copyPoemBtn.textContent;
+      copyPoemBtn.textContent = "✅ Copied!";
+      setTimeout(() => (copyPoemBtn.textContent = original), 1800);
+    });
+  });
+
+  resetMadlibBtn.addEventListener("click", () => {
+    madlibResult.classList.add("hidden");
+    madlibForm.classList.remove("hidden");
+  });
+}
