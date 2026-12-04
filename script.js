@@ -1,7 +1,8 @@
 // --- 0. FAMILY SIGNATURES & LOCK DATE ---
 const familySignatures = [
   { name: "Santa 🎅", msg: "Ho Ho Ho! Merry Christmas to the whole fam!" },
-  { name: "The Elves", msg: "Sign the wall below to leave your holiday cheer!" }
+  { name: "Mrs. Claus 🤶", msg: "Try my turkey! It's all the elves are talking about!" },
+  { name: "The Elves 🧝🏻🧝🧝🏼‍♀️", msg: "Sign the wall below to leave your holiday cheer!" }
 ];
 
 // Locks automatically at midnight as December 26 ends (Dec 27, 2026 00:00:00)
@@ -388,7 +389,9 @@ const cameoGuests = [
   { name: "Kevin McCallister 🏠", msg: "Merry Christmas, ya filthy animals! Don't touch my turkey." },
   { name: "Jack Skellington 💀", msg: "What's this?! Glowing red balls and flying reindeer?!" },
   { name: "Clark Griswold 💡", msg: "Hallelujah! I'll get the lights!" },
-  { name: "Krampus 🐐", msg: "Forget the coal.. you're getting locked in the Elf Farts room." },
+  { name: "The Grinch 🖤", msg: "You all deserve lumps of coal for gifts!" },
+  { name: "Buddy the Elf 🦃", msg: "I helped Mrs.Claus cook the turkey! Gimme a hug." },
+  { name: "Krampus 👹", msg: "Forget the coal.. you're getting locked in the Elf Farts room." },
   { name: "Gizmo 🐾", msg: "Do NOT feed me Mrs. Claus's turkey after midnight!" }
 ];
 
