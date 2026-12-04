@@ -691,3 +691,16 @@ body, html {
   color: #bce0ff;
 }
   }
+/* MOBILE TEST: Keep footer below activity interactions */
+@media (max-width: 768px) {
+  .xmas-footer {
+    pointer-events: none !important;
+  }
+
+  .stage-container,
+  .view-panel,
+  .candycane-card,
+  .card-inner {
+    pointer-events: auto !important;
+  }
+}
