@@ -382,4 +382,75 @@ if (madlibForm) {
     madlibResult.classList.add("hidden");
     madlibForm.classList.remove("hidden");
   });
+// --- 6. RANDOM NON-TRADITIONAL CAMEOS (MAX 2 ON SCREEN) ---
+const cameoGuests = [
+  { name: "John McClane 🏢", msg: "Come out to the coast, we'll get together, have a few laughs." },
+  { name: "Kevin McCallister 🏠", msg: "Merry Christmas, ya filthy animals! Don't touch my turkey." },
+  { name: "Jack Skellington 💀", msg: "What's this?! Glowing red balls and flying reindeer?!" },
+  { name: "Clark Griswold 💡", msg: "Hallelujah! Holy shit! Where's the Tylenol?" },
+  { name: "Krampus 🐐", msg: "Forget the coal—you're getting locked in the Elf Farts room." },
+  { name: "Gizmo 🐾", msg: "Do NOT feed me Mrs. Claus's turkey after midnight!" }
+];
+
+const activeCameos = new Set();
+
+function spawnRandomCameo() {
+  // Enforce max 2 cameos on screen at once (and occasionally skip for natural pauses)
+  if (activeCameos.size >= 2 || Math.random() < 0.35) return;
+
+  // Pick a cameo not currently on screen
+  const available = cameoGuests.filter((c) => !activeCameos.has(c.name));
+  if (available.length === 0) return;
+
+  const guest = available[Math.floor(Math.random() * available.length)];
+  activeCameos.add(guest.name);
+
+  // Create bubble & register it in your existing floatingNotes array
+  const el = document.createElement("div");
+  el.className = "wall-note cameo-note";
+
+  const nameEl = document.createElement("span");
+  nameEl.className = "note-name";
+  nameEl.textContent = guest.name;
+
+  const msgEl = document.createElement("span");
+  msgEl.className = "note-msg";
+  msgEl.textContent = guest.msg;
+
+  el.appendChild(nameEl);
+  el.appendChild(msgEl);
+  wallStage.appendChild(el);
+
+  const stageRect = wallStage.getBoundingClientRect();
+  const noteRect = el.getBoundingClientRect();
+  const maxX = Math.max(20, stageRect.width - noteRect.width - 20);
+  const maxY = Math.max(10, stageRect.height - noteRect.height - 10);
+
+  const noteObj = {
+    el,
+    x: Math.random() * maxX,
+    y: Math.random() * maxY,
+    vx: (Math.random() < 0.5 ? -1 : 1) * (0.28 + Math.random() * 0.35),
+    vy: (Math.random() < 0.5 ? -1 : 1) * (0.14 + Math.random() * 0.2)
+  };
+  floatingNotes.push(noteObj);
+
+  // Fade in smoothly
+  requestAnimationFrame(() => el.classList.add("visible"));
+
+  // Fade out after 11 seconds, then remove from DOM & floatingNotes
+  setTimeout(() => {
+    el.classList.remove("visible");
+    setTimeout(() => {
+      el.remove();
+      const idx = floatingNotes.indexOf(noteObj);
+      if (idx > -1) floatingNotes.splice(idx, 1);
+      activeCameos.delete(guest.name);
+    }, 1500);
+  }, 11000);
+}
+
+// Spawn first cameo after 3s, then check randomly every 6.5s
+setTimeout(spawnRandomCameo, 3000);
+setInterval(spawnRandomCameo, 6500);
 }
