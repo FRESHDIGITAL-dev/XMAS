@@ -733,3 +733,16 @@ body, html {
 .snowflake-nav:not(.open) .candycane-dropdown {
   display: none !important;
 }
+/* MOBILE FIX: Make the sign wall accessible */
+@media (max-width: 768px) {
+  .xmas-footer {
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .sign-form {
+    position: relative;
+    z-index: 16;
+    pointer-events: auto;
+  }
+}
