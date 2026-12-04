@@ -402,6 +402,7 @@ const cameoGuests = [
   { name: "Jack Skellington 💀", msg: "What's this?! Glowing red balls and flying reindeer?!" },
   { name: "Clark Griswold 💡", msg: "Hallelujah! I'll get the lights!" },
   { name: "The Grinch 🖤", msg: "You all deserve lumps of coal for gifts!" },
+  { name: "Thurman Merman 🥪", msg: "Let me fix you some sandwiches!" },
   { name: "Buddy the Elf 🦃", msg: "I helped Mrs.Claus cook the turkey! Gimme a hug." },
   { name: "Krampus 👹", msg: "Forget the coal.. you're getting locked in the Elf Farts room." },
   { name: "Gizmo 🐾", msg: "Do NOT feed me Mrs. Claus's turkey after midnight!" }
