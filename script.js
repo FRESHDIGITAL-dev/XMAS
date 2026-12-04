@@ -384,11 +384,11 @@ if (madlibForm) {
   });
 // --- 6. RANDOM NON-TRADITIONAL CAMEOS (MAX 2 ON SCREEN) ---
 const cameoGuests = [
-  { name: "John McClane 🏢", msg: "Come out to the coast, we'll get together, have a few laughs." },
+  { name: "John McClane 🏢", msg: "What's your favorite Xmas movie, and why is it Die Hard?!" },
   { name: "Kevin McCallister 🏠", msg: "Merry Christmas, ya filthy animals! Don't touch my turkey." },
   { name: "Jack Skellington 💀", msg: "What's this?! Glowing red balls and flying reindeer?!" },
-  { name: "Clark Griswold 💡", msg: "Hallelujah! Holy shit! Where's the Tylenol?" },
-  { name: "Krampus 🐐", msg: "Forget the coal—you're getting locked in the Elf Farts room." },
+  { name: "Clark Griswold 💡", msg: "Hallelujah! I'll get the lights!" },
+  { name: "Krampus 🐐", msg: "Forget the coal.. you're getting locked in the Elf Farts room." },
   { name: "Gizmo 🐾", msg: "Do NOT feed me Mrs. Claus's turkey after midnight!" }
 ];
 
