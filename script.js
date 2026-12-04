@@ -362,7 +362,19 @@ if (madlibForm) {
         Oh! Jingle bells, jingle bells, jingle all the way!
       `;
     }
-
+} else if (theme === "rock") {
+  title = "Christmas Rock 'n' Roll Anthem";
+  verseHTML = `
+    Plug in the amps, let the Christmas lights glow,<br>
+    ${name} hits the stage in a ${adj} rock show!<br>
+    The drums start pounding, the guitars go ${sound},<br>
+    There's ${food} backstage and a ${noun} going round!<br>
+    Everybody's ${verb}, let the whole world know,<br>
+    It's a Christmas rock explosion, LET'S ROCK AND ROLL!<br><br>
+    HEY! HEY! HEY! IT'S CHRISTMAS NIGHT!<br>
+    TURN IT UP AND ROCK THE NIGHT!
+  `;
+}
     madlibResultTitle.textContent = title;
     madlibPoemText.innerHTML = verseHTML;
 
