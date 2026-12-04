@@ -704,3 +704,28 @@ body, html {
     pointer-events: auto !important;
   }
 }
+/* MOBILE: Activity card touch-area fix */
+@media (max-width: 768px) {
+  .candycane-card {
+    position: relative;
+    z-index: 11;
+    pointer-events: auto;
+  }
+
+  .card-inner {
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .madlib-form,
+  .madlib-grid,
+  .madlib-grid input,
+  .madlib-select-row,
+  .madlib-select-row select,
+  .madlib-actions,
+  .secondary-btn,
+  .play-game-btn {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+}
