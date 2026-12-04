@@ -227,8 +227,8 @@ body, html {
 /* --- MAIN UPPER STAGE & VIEW PANELS --- */
 .stage-container {
   position: relative;
-  z-index: 5;
-  height: 62vh;
+  z-index: 10;
+  min-height: 62dvh;
   display: flex;
   align-items: center;
   justify-content: center;
