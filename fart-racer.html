@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Pole Fart-Sled Race</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="stat-box">
+      <div class="stat-label">Score</div>
+      <div class="stat-val" id="score-val">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Gas Tank</div>
+      <div class="stat-val" id="gas-val">100%</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Sled Hull</div>
+      <div class="stat-val" id="hull-val">100%</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Time</div>
+      <div class="stat-val" id="timer-val">0.0s</div>
+    </div>
+    <button id="pause-btn" type="button" title="Pause (P or Esc)">PAUSE</button>
+  </header>
+
+  <div id="track-bar-wrap">
+    <div id="track-line"></div>
+    <span id="rival-marker" title="Rival">👹</span>
+    <span id="player-marker" title="You">🛷</span>
+    <span id="finish-marker" title="Finish">🏁</span>
+  </div>
+
+  <div id="game-wrap">
+    <canvas id="gameCanvas" width="800" height="440"></canvas>
+
+    <div id="pause-overlay">
+      <h2>RACE PAUSED</h2>
+      <p>Holding in the gas...</p>
+      <button id="resume-btn" type="button">RESUME RACE</button>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div class="modal-card">
+      <h1>💨 North Pole Fart-Sled Race 🛷</h1>
+      <p>Choose your racer! <strong>HOLD [SPACE] or [UP/RIGHT]</strong> to fire your fart engine up mountains & over pits. Coast downhill to recharge gas!</p>
+
+      <div id="char-grid">
+        <button class="char-btn selected" data-char="santa" type="button">
+          <span class="char-icon">🎅</span>
+          <strong>Santa</strong>
+          <small>Heavy Torque & Armor</small>
+        </button>
+        <button class="char-btn" data-char="mrs" type="button">
+          <span class="char-icon">🤶</span>
+          <strong>Mrs. Claus</strong>
+          <small>Zero Wobble + Mint Boost</small>
+        </button>
+        <button class="char-btn" data-char="frosty" type="button">
+          <span class="char-icon">⛄</span>
+          <strong>Frosty</strong>
+          <small>Chills & Slows Rival</small>
+        </button>
+        <button class="char-btn" data-char="deer" type="button">
+          <span class="char-icon">🦌</span>
+          <strong>Rudolph</strong>
+          <small>High Jump & Air Lift</small>
+        </button>
+        <button class="char-btn" data-char="elf" type="button">
+          <span class="char-icon">🧝</span>
+          <strong>Elf</strong>
+          <small>Fast Gas Recharge</small>
+        </button>
+      </div>
+
+      <div id="best-banner"></div>
+      <button id="start-btn" type="button">START RACE (OR PRESS SPACE)</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
