@@ -674,4 +674,20 @@ body, html {
     z-index: 6;
     pointer-events: none;
   }
+
+/* --- NON-TRADITIONAL CAMEO BUBBLES --- */
+.wall-note.cameo-note {
+  background: rgba(180, 220, 255, 0.12);
+  border-color: rgba(165, 215, 255, 0.45);
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
 }
+
+.wall-note.cameo-note.visible {
+  opacity: 1;
+}
+
+.wall-note.cameo-note .note-name {
+  color: #bce0ff;
+}
+  }
