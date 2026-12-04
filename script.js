@@ -2,7 +2,7 @@
 const familySignatures = [
   { name: "Santa 🎅", msg: "Ho Ho Ho! Merry Christmas to the whole fam!" },
   { name: "Mrs. Claus 🤶", msg: "Try my turkey! It's all the elves are talking about!" },
-  { name: "The Elves 🧝🏻🧝🧝🏼‍♀️", msg: "Sign the wall below to leave your holiday cheer!" }
+  { name: "Frosty ☃️", msg: "Sign the wall below to leave your holiday cheer!" }
 ];
 
 // Locks automatically at midnight as December 26 ends (Dec 27, 2026 00:00:00)
@@ -387,6 +387,7 @@ if (madlibForm) {
 const cameoGuests = [
   { name: "John McClane 🏢", msg: "What's your favorite Xmas movie, and why is it Die Hard?!" },
   { name: "Kevin McCallister 🏠", msg: "Merry Christmas, ya filthy animals! Don't touch my turkey." },
+  { name: "The Elves 🧝🏻🧝🧝🏼‍♀️", msg: "Somethings brewing... it might be the turkey??!!" },
   { name: "Jack Skellington 💀", msg: "What's this?! Glowing red balls and flying reindeer?!" },
   { name: "Clark Griswold 💡", msg: "Hallelujah! I'll get the lights!" },
   { name: "The Grinch 🖤", msg: "You all deserve lumps of coal for gifts!" },
