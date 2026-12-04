@@ -332,7 +332,7 @@ if (madlibForm) {
     let title = "";
     let verseHTML = "";
 
-    if (theme === "rap") {
+        if (theme === "rap") {
       title = "🎤 North Pole Cypher";
       verseHTML = `
         Yo, step in the sleigh, it's ${name} on the mic,<br>
@@ -352,7 +352,7 @@ if (madlibForm) {
         Santa tumbled down smelling strongly of ${food},<br>
         And shouted, "Merry Christmas—this party is good!"
       `;
-    } else {
+    } else if (theme === "jingle") {
       title = "🔔 Jingle Bell Remix";
       verseHTML = `
         Dashing through the snow, in a ${adj} open sleigh,<br>
@@ -361,20 +361,19 @@ if (madlibForm) {
         What fun it is to eat ${food} and wave a ${noun} tonight!<br>
         Oh! Jingle bells, jingle bells, jingle all the way!
       `;
+    } else if (theme === "rock") {
+      title = "🎸 Christmas Rock 'n' Roll Anthem";
+      verseHTML = `
+        Plug in the amps, let the Christmas lights glow,<br>
+        ${name} hits the stage in a ${adj} rock show!<br>
+        The drums start pounding, the guitars go ${sound},<br>
+        There's ${food} backstage and a ${noun} going round!<br>
+        Everybody's ${verb}, let the whole world know,<br>
+        It's a Christmas rock explosion, LET'S ROCK AND ROLL!<br><br>
+        HEY! HEY! HEY! IT'S CHRISTMAS NIGHT!<br>
+        TURN IT UP AND ROCK THE NIGHT!
+      `;
     }
-} else if (theme === "rock") {
-  title = "Christmas Rock 'n' Roll Anthem";
-  verseHTML = `
-    Plug in the amps, let the Christmas lights glow,<br>
-    ${name} hits the stage in a ${adj} rock show!<br>
-    The drums start pounding, the guitars go ${sound},<br>
-    There's ${food} backstage and a ${noun} going round!<br>
-    Everybody's ${verb}, let the whole world know,<br>
-    It's a Christmas rock explosion, LET'S ROCK AND ROLL!<br><br>
-    HEY! HEY! HEY! IT'S CHRISTMAS NIGHT!<br>
-    TURN IT UP AND ROCK THE NIGHT!
-  `;
-}
     madlibResultTitle.textContent = title;
     madlibPoemText.innerHTML = verseHTML;
 
