@@ -704,3 +704,36 @@ body, html {
     pointer-events: auto !important;
   }
 }
+/* MOBILE FIX: Restore full touch area on activity controls */
+@media (max-width: 768px) {
+  .stage-container {
+    position: relative;
+    z-index: 50;
+    isolation: isolate;
+  }
+
+  .view-panel.active {
+    position: relative;
+    z-index: 51;
+    width: 100%;
+  }
+
+  .candycane-card {
+    position: relative;
+    z-index: 52;
+  }
+
+  .card-inner {
+    position: relative;
+    z-index: 53;
+  }
+
+  .madlib-grid input,
+  .madlib-select-row select,
+  .secondary-btn,
+  .play-game-btn {
+    position: relative;
+    z-index: 54;
+    touch-action: manipulation;
+  }
+}
