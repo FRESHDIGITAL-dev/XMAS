@@ -729,3 +729,7 @@ body, html {
     touch-action: manipulation;
   }
 }
+/* TEST: Remove the closed dropdown from the touch layer */
+.snowflake-nav:not(.open) .candycane-dropdown {
+  display: none !important;
+}
