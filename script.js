@@ -337,10 +337,10 @@ if (madlibForm) {
       verseHTML = `
         Yo, step in the sleigh, it's ${name} on the mic,<br>
         Feeling super ${adj} on a snowy winter night.<br>
-        Pass the ${food} round the table while the speakers go ${sound}<br>
+        Pass the ${food} round the table, speakers go ${sound} non stop<br>
         Santa dropped a ${noun} when he slid down the block.<br>
-        Whole fam ${verb} by the Christmas tree lights,<br>
-        North Pole legends—yeah, we owning the night!
+        Whole fam ${verb} by the Christmas tree,<br>
+        North Pole legends, yeah, that's THIS family!
       `;
     } else if (theme === "classic") {
       title = "📖 Twas the Night Before Xmas";
@@ -366,7 +366,7 @@ if (madlibForm) {
       verseHTML = `
         Plug in the amps, let the Christmas lights glow,<br>
         ${name} hits the stage in a ${adj} rock show!<br>
-        The drums start pounding, the guitars go ${sound},<br>
+        The drums start pounding, the guitars make a ${sound} sound,<br>
         There's ${food} backstage and a ${noun} going round!<br>
         Everybody's ${verb}, let the whole world know,<br>
         It's a Christmas rock explosion, LET'S ROCK AND ROLL!<br><br>
