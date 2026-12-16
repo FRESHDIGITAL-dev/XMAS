@@ -746,3 +746,39 @@ body, html {
     pointer-events: auto;
   }
 }
+
+/* CHRISTMAS NUMBERED ORNAMENTS */
+
+.xmas-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-left: 8px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  vertical-align: middle;
+  position: relative;
+  box-shadow:
+    inset -3px -4px 6px rgba(0,0,0,0.35),
+    inset 3px 3px 6px rgba(255,255,255,0.4),
+    0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* Red ornament */
+.ball-red {
+  background: radial-gradient(circle at 30% 25%, #ffaaaa, #e00000 55%, #780000);
+}
+
+/* Gold ornament */
+.ball-gold {
+  background: radial-gradient(circle at 30% 25%, #fff2a0, #e6a800 55%, #805000);
+}
+
+/* Green ornament */
+.ball-green {
+  background: radial-gradient(circle at 30% 25%, #aaffaa, #009933 55%, #004d1a);
+}
