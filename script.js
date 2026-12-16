@@ -1,3 +1,14 @@
+// --- SUPABASE CONNECTION ---
+const SUPABASE_URL = "https://pdvgnznahgvlstpuyhon.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("XmasFam Supabase connected!");
 // --- 0. FAMILY SIGNATURES & LOCK DATE ---
 const familySignatures = [
   { name: "Santa 🎅", msg: "Ho Ho Ho! Merry Christmas to the whole fam!" },
