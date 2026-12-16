@@ -182,15 +182,50 @@ function animateSnow() {
 }
 animateSnow();
 
-// --- 4. FLOATING FOOTER XMAS WALL & NETLIFY SUBMISSION ---
+
+// --- 4. SHARED XMAS WALL - SUPABASE ---
+
 const wallStage = document.getElementById("wallStage");
 const signForm = document.getElementById("signForm");
 const signerName = document.getElementById("signerName");
 const signerMsg = document.getElementById("signerMsg");
 
 const floatingNotes = [];
+const wallMessageNotes = new Map();
 
-function createFloatingNote(name, msg) {
+// Private ownership tokens stay in this visitor's browser
+const OWNER_STORAGE_KEY = "xmasFamilyWallOwners";
+
+function getOwnerTokens() {
+  try {
+    return JSON.parse(localStorage.getItem(OWNER_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveOwnerToken(id, token) {
+  const tokens = getOwnerTokens();
+  tokens[id] = token;
+  localStorage.setItem(OWNER_STORAGE_KEY, JSON.stringify(tokens));
+}
+
+function removeOwnerToken(id) {
+  const tokens = getOwnerTokens();
+  delete tokens[id];
+  localStorage.setItem(OWNER_STORAGE_KEY, JSON.stringify(tokens));
+}
+
+function generateOwnerToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes)
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+// Create an animated floating note
+function createFloatingNote(name, msg, messageId = null) {
   const el = document.createElement("div");
   el.className = "wall-note";
 
@@ -204,6 +239,48 @@ function createFloatingNote(name, msg) {
 
   el.appendChild(nameEl);
   el.appendChild(msgEl);
+
+  const ownerToken = messageId
+    ? getOwnerTokens()[messageId]
+    : null;
+
+  // Show delete button only for messages owned by this browser
+  if (messageId && ownerToken) {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "wall-note-delete";
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "×";
+    deleteBtn.setAttribute("aria-label", "Delete your message");
+    deleteBtn.title = "Delete your message";
+
+    deleteBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+
+      if (!confirm("Delete your Christmas Wall message?")) return;
+
+      deleteBtn.disabled = true;
+
+      const { data, error } = await supabaseClient.rpc(
+        "delete_wall_message",
+        {
+          p_id: messageId,
+          p_token: ownerToken
+        }
+      );
+
+      if (error || data !== true) {
+        alert("Unable to delete your message. Please try again.");
+        deleteBtn.disabled = false;
+        return;
+      }
+
+      removeOwnerToken(messageId);
+      removeWallNote(messageId);
+    });
+
+    el.appendChild(deleteBtn);
+  }
+
   wallStage.appendChild(el);
 
   const stageRect = wallStage.getBoundingClientRect();
@@ -212,20 +289,43 @@ function createFloatingNote(name, msg) {
   const maxX = Math.max(20, stageRect.width - noteRect.width - 20);
   const maxY = Math.max(10, stageRect.height - noteRect.height - 10);
 
-  floatingNotes.push({
+  const noteObj = {
     el,
     x: Math.random() * maxX,
     y: Math.random() * maxY,
     vx: (Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random() * 0.35),
     vy: (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.2)
-  });
+  };
+
+  floatingNotes.push(noteObj);
+
+  if (messageId) {
+    wallMessageNotes.set(messageId, noteObj);
+  }
+
+  return noteObj;
 }
 
+// Remove a shared wall message from the screen
+function removeWallNote(id) {
+  const note = wallMessageNotes.get(id);
+  if (!note) return;
+
+  note.el.remove();
+
+  const index = floatingNotes.indexOf(note);
+  if (index !== -1) floatingNotes.splice(index, 1);
+
+  wallMessageNotes.delete(id);
+}
+
+// Animate all floating notes
 function animateWallNotes() {
   const stageRect = wallStage.getBoundingClientRect();
 
   for (const note of floatingNotes) {
     const noteRect = note.el.getBoundingClientRect();
+
     note.x += note.vx;
     note.y += note.vy;
 
@@ -245,55 +345,165 @@ function animateWallNotes() {
       note.vy *= -1;
     }
 
-    note.el.style.transform = `translate3d(${note.x}px, ${note.y}px, 0)`;
+    note.el.style.transform =
+      `translate3d(${note.x}px, ${note.y}px, 0)`;
   }
 
   requestAnimationFrame(animateWallNotes);
 }
 
-const localNotes = JSON.parse(localStorage.getItem("xmasFamilyWall") || "[]");
-[...familySignatures, ...localNotes].forEach((item) => {
+// Load shared messages from Supabase
+async function loadSharedWall() {
+  const { data, error } = await supabaseClient
+    .from("xmas_wall")
+    .select("id, name, msg, created_at")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Unable to load Christmas Wall:", error);
+    return;
+  }
+
+  data.forEach(message => {
+    if (!wallMessageNotes.has(message.id)) {
+      createFloatingNote(
+        message.name,
+        message.msg,
+        message.id
+      );
+    }
+  });
+}
+
+// Load original family signatures
+familySignatures.forEach(item => {
   createFloatingNote(item.name, item.msg);
 });
+
 animateWallNotes();
 
+// Initial shared message load
+loadSharedWall();
+
+// Listen for messages added or deleted by other visitors
+const wallSubscription = supabaseClient
+  .channel("xmas-family-wall")
+  .on(
+    "postgres_changes",
+    {
+      event: "INSERT",
+      schema: "public",
+      table: "xmas_wall"
+    },
+    (payload) => {
+      const message = payload.new;
+
+      if (!wallMessageNotes.has(message.id)) {
+        createFloatingNote(
+          message.name,
+          message.msg,
+          message.id
+        );
+      }
+    }
+  )
+  .on(
+    "postgres_changes",
+    {
+      event: "DELETE",
+      schema: "public",
+      table: "xmas_wall"
+    },
+    (payload) => {
+      removeWallNote(payload.old.id);
+      removeOwnerToken(payload.old.id);
+    }
+  )
+  .subscribe();
+
+// Christmas Wall automatic lock
 function applyWallLockState() {
   if (!isWallLocked()) return;
 
   const lockedBadge = document.createElement("div");
   lockedBadge.className = "wall-locked-badge";
-  lockedBadge.textContent = "🎄 The 2026 Family Xmas Wall is now sealed ✨";
-  signForm.replaceWith(lockedBadge);
+  lockedBadge.textContent =
+    "🎄 The 2026 Family Xmas Wall is now sealed ✨";
+
+  if (signForm && signForm.parentNode) {
+    signForm.replaceWith(lockedBadge);
+  }
 }
 
 applyWallLockState();
 
-signForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (isWallLocked()) {
-    applyWallLockState();
-    return;
-  }
+// Submit a new shared message
+if (signForm) {
+  signForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const name = signerName.value.trim();
-  const msg = signerMsg.value.trim();
-  if (!name || !msg) return;
+    if (isWallLocked()) {
+      applyWallLockState();
+      return;
+    }
 
-  createFloatingNote(name, msg);
+    const name = signerName.value.trim();
+    const msg = signerMsg.value.trim();
 
-  localNotes.push({ name, msg });
-  localStorage.setItem("xmasFamilyWall", JSON.stringify(localNotes));
+    if (!name || !msg) return;
 
-  const formData = new FormData(signForm);
-  fetch("/", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(formData).toString()
-  }).catch(() => {});
+    if (name.length > 40 || msg.length > 250) {
+      alert("Name limit: 40 characters. Message limit: 250 characters.");
+      return;
+    }
 
-  signerName.value = "";
-  signerMsg.value = "";
-});
+    const submitButton = signForm.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitButton) submitButton.disabled = true;
+
+    const token = generateOwnerToken();
+
+    const { data, error } = await supabaseClient.rpc(
+      "create_wall_message",
+      {
+        p_name: name,
+        p_msg: msg,
+        p_token: token
+      }
+    );
+
+    if (error) {
+      console.error("Wall submission failed:", error);
+      alert("Your message could not be submitted. Please try again.");
+      if (submitButton) submitButton.disabled = false;
+      return;
+    }
+
+    const message = Array.isArray(data) ? data[0] : data;
+
+    if (!message) {
+      alert("Your message could not be confirmed. Please try again.");
+      if (submitButton) submitButton.disabled = false;
+      return;
+    }
+
+    // Save ownership token locally
+    saveOwnerToken(message.id, token);
+
+    // Display immediately without waiting for Realtime
+    if (!wallMessageNotes.has(message.id)) {
+      createFloatingNote(message.name, message.msg, message.id);
+    }
+
+    signerName.value = "";
+    signerMsg.value = "";
+
+    if (submitButton) submitButton.disabled = false;
+  });
+}
+
 // --- 5. XMAS MAD-LIB POEM / SONG BUILDER ---
 const madlibForm = document.getElementById("madlibForm");
 const madlibResult = document.getElementById("madlibResult");
