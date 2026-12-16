@@ -299,10 +299,31 @@
     }
   });
 
+  
+  // MOUSE CONTROLS
   canvas.addEventListener('mousedown', startThrust);
   canvas.addEventListener('mouseup', endThrust);
-  canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startThrust(); });
-  canvas.addEventListener('touchend', (e) => { e.preventDefault(); endThrust(); });
+
+  // MOBILE: TAP OR HOLD ANYWHERE ON THE GAME PAGE
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+
+    // Ignore buttons and menus
+    if (e.target.closest('button, a, input, select, textarea, #modal, #pause-overlay')) return;
+
+    if (!gameActive || isPaused) return;
+
+    e.preventDefault();
+    startThrust();
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'mouse') return;
+    endThrust();
+  });
+
+  document.addEventListener('pointercancel', endThrust);
+
 
   // --- MAIN UPDATE & RENDER ---
   function update(dt, timeSec) {
