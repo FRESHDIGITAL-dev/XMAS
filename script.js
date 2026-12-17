@@ -183,6 +183,7 @@ function animateSnow() {
 animateSnow();
 
 
+
 // --- 4. SHARED XMAS WALL - SUPABASE ---
 
 const wallStage = document.getElementById("wallStage");
@@ -492,17 +493,27 @@ if (signForm) {
     // Save ownership token locally
     saveOwnerToken(message.id, token);
 
-    // Display immediately without waiting for Realtime
-    if (!wallMessageNotes.has(message.id)) {
-      createFloatingNote(message.name, message.msg, message.id);
+    // Rebuild note in case Realtime arrived before ownership was saved
+    if (wallMessageNotes.has(message.id)) {
+      removeWallNote(message.id);
     }
 
+    // Display immediately with ownership controls enabled
+    createFloatingNote(
+      message.name,
+      message.msg,
+      message.id
+    );
+
+    // Clear the form
     signerName.value = "";
     signerMsg.value = "";
 
     if (submitButton) submitButton.disabled = false;
   });
 }
+
+// --- 5. XMAS MAD-LIB POEM / SONG BUILDER ---
 
 // --- 5. XMAS MAD-LIB POEM / SONG BUILDER ---
 const madlibForm = document.getElementById("madlibForm");
