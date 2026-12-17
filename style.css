@@ -782,3 +782,40 @@ body, html {
 .ball-green {
   background: radial-gradient(circle at 30% 25%, #aaffaa, #009933 55%, #004d1a);
 }
+
+/* --- XMAS WALL: OWN MESSAGE DELETE BUTTON --- */
+
+.wall-note {
+  position: relative;
+}
+
+.wall-note-delete {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  background: #9d2020;
+  color: #fff;
+  font-size: 18px;
+  line-height: 20px;
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.wall-note-delete:hover {
+  background: #d62828;
+  transform: scale(1.12);
+}
+
+.wall-note-delete:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
