@@ -494,3 +494,95 @@ footer span {
 .scene-images.later-act img {
   object-fit: contain;
 }
+/* ACT 3 FINAL STORY */
+
+.act3-finale {
+  gap: 10px;
+  padding: 25px 15px;
+}
+
+.final-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 5px 0 12px;
+}
+
+.final-stats span {
+  padding: 7px 10px;
+  border: 1px solid #a5f36b;
+  color: #dce7f5;
+  font-size: 12px;
+}
+
+.final-stats b {
+  color: #ffcf43;
+}
+
+.final-story {
+  width: 100%;
+  text-align: center;
+}
+
+.final-frame-number {
+  color: #8cecff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.final-story img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  margin: 0 auto;
+  background: #050914;
+  border: 2px solid #38465d;
+  border-radius: 5px;
+}
+
+.final-story h2 {
+  color: #ffcf43;
+  font-size: 23px;
+  margin: 15px 0 8px;
+}
+
+.final-story p {
+  color: #dce7f5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 auto 12px;
+  max-width: 550px;
+}
+
+.final-navigation {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 350px;
+}
+
+.final-navigation button {
+  flex: 1;
+}
+
+.return-home {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 22px;
+  background: #ffcf43;
+  color: #281d05;
+  text-decoration: none;
+  font-weight: 900;
+  border-radius: 5px;
+  box-shadow: 0 4px #9b7020;
+}
+
+@media (max-width: 500px) {
+  .final-navigation {
+    max-width: none;
+  }
+}
