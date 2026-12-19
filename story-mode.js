@@ -226,6 +226,7 @@ function showScene(index) {
   openingScenes;
 
 const scene = scenes[index];
+  sceneImages.classList.toggle("later-act",currentStory !== "opening");
 backSceneButton.disabled = index === 0;
   if (!scene) return;
 
@@ -655,7 +656,7 @@ document.getElementById("continueAct2Button")
 
     document.getElementById("act1-complete").style.display = "none";
     storyScene.hidden = false;
-    storyScene.style.display = "flex";
+    storyScene.style.display = "block";
 
     showScene(currentScene);
   });
@@ -666,7 +667,7 @@ document.getElementById("continueAct3Button")
 
     document.getElementById("act2-complete").style.display = "none";
     storyScene.hidden = false;
-    storyScene.style.display = "flex";
+    storyScene.style.display = "block";
 
     showScene(currentScene);
   });
