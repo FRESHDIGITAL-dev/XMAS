@@ -490,3 +490,7 @@ footer span {
     transform: translateY(0);
   }
 }
+/* Keep later-act artwork fully visible */
+.scene-images.later-act img {
+  object-fit: contain;
+}
