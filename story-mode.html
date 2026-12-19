@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XMASFAM | Story Mode</title>
+<link rel="stylesheet" href="story-mode.css">
+</head>
+<body>
+
+<div class="snow-layer" aria-hidden="true">
+  <span>❄</span><span>❅</span><span>❄</span>
+  <span>❅</span><span>❄</span><span>❅</span>
+  <span>❄</span><span>❅</span><span>❄</span>
+  <span>❅</span><span>❄</span><span>❅</span>
+  <span>❄</span><span>❅</span><span>❄</span>
+  <span>❅</span><span>❄</span><span>❅</span>
+</div>
+
+<main class="story-shell">
+
+<header class="story-header">
+  <div class="brand">XMASFAM.VIP</div>
+  <div class="mode-label">CHRISTMAS ADVENTURE</div>
+</header>
+
+<section class="story-panel">
+
+<!-- PLAYER ENTRY -->
+<div id="name-entry" class="name-entry">
+  <p class="eyebrow">A THREE-ACT CHRISTMAS ADVENTURE</p>
+
+  <h1>MRS. CLAUS'S<br>
+  <span>CHRISTMAS</span><br>
+  GAS-plosion!</h1>
+
+  <div class="pixel-divider"></div>
+
+  <p class="intro">
+    The North Pole needs a hero.
+    Your adventure begins here!
+  </p>
+
+  <label for="playerName">ENTER YOUR PLAYER NAME</label>
+  <input id="playerName" maxlength="16"
+  placeholder="Your name..." autocomplete="off">
+
+  <button id="startButton" class="main-button">
+    START ADVENTURE
+  </button>
+</div>
+
+<!-- SAVED GAME -->
+<div id="saved-game" class="saved-game" hidden>
+  <h2>WELCOME BACK!</h2>
+  <p id="saved-message"></p>
+
+  <button id="continueButton" class="main-button">
+    CONTINUE ADVENTURE
+  </button>
+
+  <button id="replayButton" class="secondary-button">
+    REPLAY FROM THE BEGINNING
+  </button>
+</div>
+
+<!-- STORY SCENES -->
+<div id="story-scene" class="story-scene" hidden>
+
+  <div class="scene-heading">
+    <span id="scene-act">PROLOGUE</span>
+    <span id="scene-number">SCENE 01</span>
+  </div>
+
+  <div id="scene-images" class="scene-images">
+    <img id="scene-image" src=""
+    alt="Christmas story scene">
+  </div>
+
+  <div class="scene-dialogue">
+    <h2 id="scene-title"></h2>
+    <p id="scene-text"></p>
+  </div>
+
+  <div class="scene-footer">
+  <span id="scene-speaker">NARRATOR</span>
+
+  <div class="scene-navigation">
+    <button id="backSceneButton" class="secondary-button">
+      ◀ BACK
+    </button>
+
+    <button id="nextSceneButton" class="main-button">
+      NEXT ▶
+    </button>
+  </div>
+</div>
+
+</div>
+
+<!-- ACT 1 TRANSITION SCREEN -->
+<div id="act-transition" class="act-transition" style="display: none;">
+
+  <div class="transition-kicker">XMASFAM.VIP PRESENTS</div>
+
+  <div class="transition-act">ACT 1</div>
+
+  <h1>THE ELF FART FACTORY</h1>
+
+  <p class="transition-description">
+    The workshop is in chaos. The toy production line is falling behind,
+    and the elves need your help!
+  </p>
+
+  <div class="transition-mission">
+    MISSION: SAVE CHRISTMAS PRODUCTION
+  </div>
+
+  <p class="transition-ready">READY, WOLF?</p>
+
+  <p class="transition-instructions">
+    Report to the workshop and get that production line moving!
+  </p>
+
+  <button id="startActButton" class="story-button">
+    START ACT 1
+  </button>
+
+</div>
+
+<!-- ACT 1 COMPLETION SCREEN -->
+<div id="act1-complete" class="act-transition" style="display: none;">
+
+  <div class="transition-kicker">XMASFAM.VIP</div>
+
+  <div class="transition-act">ACT 1 COMPLETE</div>
+
+  <h1>WORKSHOP SAVIOUR!</h1>
+
+  <p id="act1-player-message" class="transition-description">
+    You saved Christmas production!
+  </p>
+
+  <div class="transition-mission">
+    TOYS BUILT: <span id="act1-toys">0</span>
+  </div>
+
+  <div class="transition-mission">
+    ACT 1 SCORE: <span id="act1-score">0</span>
+  </div>
+
+  <div class="transition-ready">
+    ACHIEVEMENT UNLOCKED!
+  </div>
+
+  <p class="transition-instructions">
+    WORKSHOP SAVIOUR
+  </p>
+
+  <button id="continueAct2Button" class="story-button">
+    CONTINUE TO ACT 2
+  </button>
+
+</div>
+
+<!-- ACT 2 COMPLETION SCREEN -->
+<div id="act2-complete" class="act-transition" style="display: none;">
+
+  <div class="transition-kicker">XMASFAM.VIP</div>
+
+  <div class="transition-act">ACT 2 COMPLETE</div>
+
+  <h1>REINDEER WRANGLER!</h1>
+
+  <p id="act2-player-message" class="transition-description">
+    You brought the whole herd home!
+  </p>
+
+  <div class="transition-mission">
+    REINDEER RESCUED: <span id="act2-reindeer">0</span> / 9
+  </div>
+
+  <div class="transition-mission">
+    PEPPERMINTS COLLECTED: <span id="act2-mints">0</span>
+  </div>
+
+  <div class="transition-mission">
+    TIME: <span id="act2-time">0</span>s
+  </div>
+
+  <div class="transition-mission">
+    ACT 2 SCORE: <span id="act2-score">0</span>
+  </div>
+
+  <div class="transition-ready">
+    ACHIEVEMENT UNLOCKED!
+  </div>
+
+  <p class="transition-instructions">
+    FULL HERD
+  </p>
+
+  <button id="continueAct3Button" class="story-button">
+    CONTINUE TO ACT 3
+  </button>
+
+</div>
+
+<!-- ACT 3 FINAL COMPLETION SCREEN -->
+<div id="act3-complete" class="act-transition" style="display: none;">
+
+  <div class="transition-kicker">XMASFAM.VIP</div>
+
+  <div class="transition-act">ACT 3 COMPLETE</div>
+
+  <h1>CHRISTMAS SAVED!</h1>
+
+  <p id="act3-player-message" class="transition-description">
+    You conquered the North Pole race!
+  </p>
+
+  <div class="transition-mission">
+    RACER: <span id="act3-racer">Santa</span>
+  </div>
+
+  <div class="transition-mission">
+    FINISH: <span id="act3-place">1st Place</span>
+  </div>
+
+  <div class="transition-mission">
+    TIME: <span id="act3-time">0</span>s
+  </div>
+
+  <div class="transition-mission">
+    ACT 3 SCORE: <span id="act3-score">0</span>
+  </div>
+
+  <div class="transition-ready">
+    NORTH POLE CHAMPION!
+  </div>
+
+  <p class="transition-instructions">
+    YOUR FINAL ADVENTURE SCORE
+  </p>
+
+  <div class="transition-mission">
+    ACT 1: <span id="final-act1-score">0</span>
+  </div>
+
+  <div class="transition-mission">
+    ACT 2: <span id="final-act2-score">0</span>
+  </div>
+
+  <div class="transition-mission">
+    ACT 3: <span id="final-act3-score">0</span>
+  </div>
+
+  <h1>TOTAL: <span id="final-total-score">0</span> PTS</h1>
+
+  <p class="transition-instructions">
+    THANKS FOR SAVING CHRISTMAS!
+  </p>
+
+</div>
+
+  
+<p id="story-error" class="error" role="alert"></p>
+
+</section>
+
+<footer>
+XMASFAM.VIP <span>•</span>
+LET THE CHRISTMAS CHAOS BEGIN
+</footer>
+
+</main>
+
+<script src="story-mode.js"></script>
+</body>
+</html>
