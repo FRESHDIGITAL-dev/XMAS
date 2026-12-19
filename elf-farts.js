@@ -62,7 +62,12 @@
   let stinkTimer = 0;
   let lastTime = 0;
   let selectedIdx = 0;
-
+  
+// STORY MODE CONNECTION
+const storyParams = new URLSearchParams(window.location.search);
+const isStoryMode = storyParams.get("story") === "1";
+const storyPlayer = storyParams.get("player") || "Player";
+const storySession = storyParams.get("session") || "";
   const stations = [
     { bloat: 15, baseSpeed: 10, holding: false, spicy: false },
     { bloat: 35, baseSpeed: 12, holding: false, spicy: false },
@@ -311,17 +316,55 @@
   }
 
   function endGame() {
-    gameActive = false;
-    isPaused = false;
-    modal.innerHTML = `
-      <div class="modal-card">
-        <h1>🎄 Shift Complete! 🎄</h1>
-Your bio-fueled elves built ${score} toys for Santa's sleigh!
-PLAY AGAIN
+  gameActive = false;
+  isPaused = false;
 
-`;
-modal.style.display = 'flex';
-document.getElementById('restart-btn').addEventListener('click', startGame);
-}
-document.getElementById('start-btn').addEventListener('click', startGame);
+  // Save Act 1 result for Story Mode
+  if (isStoryMode) {
+    const result = {
+      playerName: storyPlayer,
+      sessionID: storySession,
+      act: 1,
+      toysBuilt: score,
+      score: score,
+      completed: true
+    };
+
+    localStorage.setItem(
+      "xmasfam_act1_result",
+      JSON.stringify(result)
+    );
+  }
+
+  modal.innerHTML = `
+    <div class="modal-card">
+      <h1>🎄 Shift Complete! 🎄</h1>
+      <h2>${isStoryMode ? storyPlayer : "Great work!"}</h2>
+      <p>Your elves built <strong>${score}</strong> toys for Santa's sleigh!</p>
+      <h2>TOYS BUILT: ${score}</h2>
+
+      <button id="restart-btn">PLAY AGAIN</button>
+
+      ${
+        isStoryMode
+          ? '<button id="return-story-btn">RETURN TO STORY MODE</button>'
+          : ''
+      }
+    </div>
+  `;
+
+  modal.style.display = "flex";
+
+  document.getElementById("restart-btn")
+    .addEventListener("click", startGame);
+
+  const returnButton = document.getElementById("return-story-btn");
+
+  if (returnButton) {
+    returnButton.addEventListener("click", () => {
+      window.location.href =
+        "story-mode.html?act1=complete&session=" +
+        encodeURIComponent(storySession);
+    });
+  }
 }
