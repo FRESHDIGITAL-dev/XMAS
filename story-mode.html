@@ -208,59 +208,46 @@
 </div>
 
 <!-- ACT 3 FINAL COMPLETION SCREEN -->
-<div id="act3-complete" class="act-transition" style="display: none;">
+<div id="act3-complete" class="act-transition act3-finale" style="display: none;">
 
   <div class="transition-kicker">XMASFAM.VIP</div>
-
-  <div class="transition-act">ACT 3 COMPLETE</div>
+  <div class="transition-act">THE ADVENTURE IS COMPLETE!</div>
 
   <h1>CHRISTMAS SAVED!</h1>
 
-  <p id="act3-player-message" class="transition-description">
-    You conquered the North Pole race!
-  </p>
+  <p id="act3-player-message" class="transition-description"></p>
 
-  <div class="transition-mission">
-    RACER: <span id="act3-racer">Santa</span>
+  <div class="final-stats">
+    <span>ACT 1: <b id="final-act1-score">0</b></span>
+    <span>ACT 2: <b id="final-act2-score">0</b></span>
+    <span>ACT 3: <b id="final-act3-score">0</b></span>
+    <span>TOTAL: <b id="final-total-score">0</b> PTS</span>
   </div>
 
-  <div class="transition-mission">
-    FINISH: <span id="act3-place">1st Place</span>
+  <div class="final-story">
+    <div class="final-frame-number" id="final-frame-number">SCENE 1 OF 2</div>
+
+    <img id="final-scene-image"
+         src="images/act3-ending-01.png"
+         alt="The Christmas adventure ending">
+
+    <h2 id="final-scene-title"></h2>
+    <p id="final-scene-text"></p>
   </div>
 
-  <div class="transition-mission">
-    TIME: <span id="act3-time">0</span>s
+  <div class="final-navigation">
+    <button id="final-back-button" class="secondary-button">
+      ◀ BACK
+    </button>
+
+    <button id="final-next-button" class="story-button">
+      NEXT SCENE ▶
+    </button>
   </div>
 
-  <div class="transition-mission">
-    ACT 3 SCORE: <span id="act3-score">0</span>
-  </div>
-
-  <div class="transition-ready">
-    NORTH POLE CHAMPION!
-  </div>
-
-  <p class="transition-instructions">
-    YOUR FINAL ADVENTURE SCORE
-  </p>
-
-  <div class="transition-mission">
-    ACT 1: <span id="final-act1-score">0</span>
-  </div>
-
-  <div class="transition-mission">
-    ACT 2: <span id="final-act2-score">0</span>
-  </div>
-
-  <div class="transition-mission">
-    ACT 3: <span id="final-act3-score">0</span>
-  </div>
-
-  <h1>TOTAL: <span id="final-total-score">0</span> PTS</h1>
-
-  <p class="transition-instructions">
-    THANKS FOR SAVING CHRISTMAS!
-  </p>
+  <a href="index.html" class="return-home">
+    RETURN TO XMASFAM
+  </a>
 
 </div>
 
