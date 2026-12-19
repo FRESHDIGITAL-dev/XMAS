@@ -509,26 +509,34 @@ function showAct3Complete() {
     return;
   }
 
-  // Update saved adventure only once
-  if (!currentAdventure.completedActs.includes(3)) {
-    currentAdventure.completedActs.push(3);
+ // Always refresh scores from the saved game results
+currentAdventure.scores.act1 =
+  Number(JSON.parse(localStorage.getItem("xmasfam_act1_result") || "{}").score) || 0;
 
-    currentAdventure.scores.act3 = Number(result.score) || 0;
+currentAdventure.scores.act2 =
+  Number(JSON.parse(localStorage.getItem("xmasfam_act2_result") || "{}").score) || 0;
 
-    if (!currentAdventure.achievements.includes("NORTH POLE CHAMPION")) {
-      currentAdventure.achievements.push("NORTH POLE CHAMPION");
-    }
+currentAdventure.scores.act3 =
+  Number(result.score) || 0;
 
-    currentAdventure.totalScore =
-      currentAdventure.scores.act1 +
-      currentAdventure.scores.act2 +
-      currentAdventure.scores.act3;
+// Recalculate total
+currentAdventure.totalScore =
+  currentAdventure.scores.act1 +
+  currentAdventure.scores.act2 +
+  currentAdventure.scores.act3;
 
-    currentAdventure.currentAct = 3;
-    currentAdventure.storyComplete = true;
+if (!currentAdventure.completedActs.includes(3)) {
+  currentAdventure.completedActs.push(3);
+}
 
-    saveAdventure(currentAdventure);
-  }
+if (!currentAdventure.achievements.includes("NORTH POLE CHAMPION")) {
+  currentAdventure.achievements.push("NORTH POLE CHAMPION");
+}
+
+currentAdventure.currentAct = 3;
+currentAdventure.storyComplete = true;
+
+saveAdventure(currentAdventure);
 
   nameEntry.hidden = true;
   savedGame.hidden = true;
