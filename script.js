@@ -40,9 +40,15 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// Switch active stage panel when a menu item is clicked
+// Switch active stage panels or navigate to another page
 menuLinks.forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (e) => {
+
+    // External page links should navigate normally
+    if (link.tagName === "A" && link.href) {
+      return;
+    }
+
     const targetId = link.getAttribute("data-view");
 
     menuLinks.forEach((btn) => btn.classList.remove("active"));
@@ -56,7 +62,6 @@ menuLinks.forEach((link) => {
     snowflakeBtn.setAttribute("aria-expanded", "false");
   });
 });
-
 // --- 2. SMOOTH CURSOR GLOW TRACKING ---
 const root = document.documentElement;
 let targetX = window.innerWidth / 2;
