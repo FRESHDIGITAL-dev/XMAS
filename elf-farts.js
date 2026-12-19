@@ -367,4 +367,4 @@ const storySession = storyParams.get("session") || "";
     });
   }
 }
-document.getElementById("start-btn").addEventListener("click", startGame);
+
