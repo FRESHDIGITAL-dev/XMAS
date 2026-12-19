@@ -2,7 +2,13 @@
 {
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
+const raceParams = new URLSearchParams(window.location.search);
 
+const isStoryMode = raceParams.get('story') === '1';
+const storyPlayer = raceParams.get('player') || 'Player';
+const storySession = raceParams.get('session') || '';
+const storyAct = raceParams.get('act');
+  
   const ICONS = {
     sleigh: '\u{1F6F7}',
     santa: '\u{1F385}',
@@ -911,71 +917,126 @@
   // END GAME
 
   function endGame(won, headline, won1st = false) {
-    gameActive = false;
+  gameActive = false;
 
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-
-    player.thrusting = false;
-    stopThrustSound();
-
-    canRestart = false;
-
-    if (score > bestScore) {
-      bestScore = score;
-      localStorage.setItem('sled_race_best_score', bestScore);
-    }
-
-    if (won && (bestTime === null || runTime < bestTime)) {
-      bestTime = runTime;
-      localStorage.setItem('sled_race_best_time', bestTime.toFixed(1));
-    }
-
-    if (won1st) {
-      totalWins += 1;
-      localStorage.setItem('sled_race_wins', totalWins);
-    }
-
-    const tStr = bestTime ? bestTime.toFixed(1) + 's' : '--';
-
-    modal.innerHTML =
-      '<div class="modal-card">' +
-        '<h1>' + (won ? ICONS.trophy + ' ' + headline : ICONS.boom + ' Sled Wrecked!') + '</h1>' +
-        '<p>' +
-          (won
-            ? 'Racer: <strong>' + CHAR_STATS[selectedCharKey].name +
-              '</strong> | Time: <strong>' + runTime.toFixed(1) +
-              's</strong> | Score: <strong>' + score + ' pts</strong>'
-            : headline) +
-        '</p>' +
-        '<div id="best-banner"><strong>Browser Records:</strong> High Score: ' +
-          bestScore + ' pts | Fastest Clear: ' + tStr +
-          ' | 1st Place Wins: ' + totalWins +
-        '</div>' +
-        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
-          '<button id="restart-btn" type="button" disabled style="background:#475569;color:#cbd5e1;cursor:not-allowed;">WAIT...</button>' +
-          '<button id="menu-btn" type="button" style="margin-top:10px;padding:12px 20px;font-size:1.05rem;font-weight:bold;background:#334155;color:#fff;border:2px solid #475569;border-radius:10px;cursor:pointer;">CHANGE RACER</button>' +
-        '</div>' +
-      '</div>';
-
-    modal.style.display = 'flex';
-
-    setTimeout(() => {
-      canRestart = true;
-
-      const btn = document.getElementById('restart-btn');
-
-      if (btn) {
-        btn.disabled = false;
-        btn.style.background = '#16a34a';
-        btn.style.color = '#fff';
-        btn.style.cursor = 'pointer';
-        btn.textContent = 'RACE AGAIN (OR PRESS SPACE)';
-      }
-    }, 1500);
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
   }
+
+  player.thrusting = false;
+  stopThrustSound();
+  canRestart = false;
+
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem('sled_race_best_score', bestScore);
+  }
+
+  if (won && (bestTime === null || runTime < bestTime)) {
+    bestTime = runTime;
+    localStorage.setItem('sled_race_best_time', bestTime.toFixed(1));
+  }
+
+  if (won1st) {
+    totalWins += 1;
+    localStorage.setItem('sled_race_wins', totalWins);
+  }
+
+  // Save completed Act 3 results for Story Mode
+  if (won && isStoryMode) {
+    const result = {
+      playerName: storyPlayer,
+      sessionID: storySession,
+      act: 3,
+      racer: CHAR_STATS[selectedCharKey].name,
+      score: score,
+      runTime: Number(runTime.toFixed(1)),
+      place: won1st ? 1 : 2,
+      won1st: won1st,
+      won: true,
+      completed: true,
+      achievements: ['NORTH POLE CHAMPION']
+    };
+
+    localStorage.setItem(
+      'xmasfam_act3_result',
+      JSON.stringify(result)
+    );
+  }
+
+  const tStr = bestTime ? bestTime.toFixed(1) + 's' : '--';
+
+  modal.innerHTML =
+    '<div class="modal-card">' +
+      '<h1>' +
+        (won
+          ? ICONS.trophy + ' ' + headline
+          : ICONS.boom + ' Sled Wrecked!') +
+      '</h1>' +
+
+      '<p>' +
+        (won
+          ? 'Racer: <strong>' +
+            CHAR_STATS[selectedCharKey].name +
+            '</strong> | Time: <strong>' +
+            runTime.toFixed(1) +
+            's</strong> | Score: <strong>' +
+            score + ' pts</strong>'
+          : headline) +
+      '</p>' +
+
+      '<div id="best-banner">' +
+        '<strong>Browser Records:</strong> High Score: ' +
+        bestScore + ' pts | Fastest Clear: ' +
+        tStr + ' | 1st Place Wins: ' + totalWins +
+      '</div>' +
+
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+
+        (won && isStoryMode
+          ? '<button id="story-return-btn" type="button" ' +
+            'style="margin-top:10px;padding:12px 20px;font-size:1.05rem;font-weight:bold;background:#16a34a;color:#fff;border:2px solid #4ade80;border-radius:10px;cursor:pointer;">' +
+            'RETURN TO STORY MODE</button>'
+          : '') +
+
+        '<button id="restart-btn" type="button" disabled ' +
+          'style="background:#475569;color:#cbd5e1;cursor:not-allowed;">' +
+          'WAIT...</button>' +
+
+        '<button id="menu-btn" type="button" ' +
+          'style="margin-top:10px;padding:12px 20px;font-size:1.05rem;font-weight:bold;background:#334155;color:#fff;border:2px solid #475569;border-radius:10px;cursor:pointer;">' +
+          'CHANGE RACER</button>' +
+
+      '</div>' +
+    '</div>';
+
+  modal.style.display = 'flex';
+
+  const returnButton = document.getElementById('story-return-btn');
+
+  if (returnButton) {
+    returnButton.addEventListener('click', () => {
+      window.location.href =
+        'story-mode.html?act3=complete&session=' +
+        encodeURIComponent(storySession);
+    });
+  }
+
+  setTimeout(() => {
+    canRestart = true;
+
+    const btn = document.getElementById('restart-btn');
+
+    if (btn) {
+      btn.disabled = false;
+      btn.style.background = '#16a34a';
+      btn.style.color = '#fff';
+      btn.style.cursor = 'pointer';
+      btn.textContent = 'RACE AGAIN (OR PRESS SPACE)';
+    }
+  }, 1500);
+}
 
   // CHARACTER SELECT
 
