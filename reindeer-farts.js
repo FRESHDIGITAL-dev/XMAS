@@ -8,6 +8,9 @@ const isStoryMode = storyParams.get("story") === "1";
 const storyPlayer = storyParams.get("player") || "Player";
 const storySession = storyParams.get("session") || "";
 
+// ACT 2 SCORING
+let mintsCollected = 0;
+
   // --- SAFE UNICODE ICONS ---
   const ICON_SLEIGH = '\u{1F6F7}';
   const ICON_SANTA = '\u{1F385}';
@@ -436,6 +439,7 @@ const dx = (sleigh.x + sleigh.width / 2) - screenX;
 const dy = (sleigh.y + sleigh.height / 2) - mint.y;
 if (Math.hypot(dx, dy) < mint.radius + 24) {
 mint.collected = true;
+  mintsCollected++;
 sleigh.sickWobbleTimer = 0;
 sleigh.sickReindeerIdx = -1;
 sleigh.tapWobble = 0;
@@ -584,6 +588,7 @@ requestAnimationFrame(loop);
 function startGame() {
 worldX = 0;
       runTime = 0;
+  mintsCollected = 0;
     canRestart = false;
 sleigh.y = 160;
 sleigh.vy = 0;
@@ -614,7 +619,7 @@ requestAnimationFrame(loop);
 
   const count = sleigh.rescued.length;
 
-  // Save high scores
+  // PERSONAL BESTS
   if (count > bestReindeer) {
     bestReindeer = count;
     localStorage.setItem('sleigh_best_deer', bestReindeer);
@@ -625,19 +630,41 @@ requestAnimationFrame(loop);
     localStorage.setItem('sleigh_best_time', bestTime.toFixed(1));
   }
 
-  const bestTimeText = bestTime ? bestTime.toFixed(1) + 's' : '--';
+  // ACT 2 POINT SYSTEM
+  const reindeerPoints = count * 100;
+  const mintPoints = mintsCollected * 100;
+  const herdBonus = won ? 500 : 0;
 
-  // Save Act 2 result for Story Mode
-  if (isStoryMode) {
+  let timeBonus = 0;
+
+  if (won && runTime <= 30) {
+    timeBonus = 500;
+  } else if (won && runTime <= 40) {
+    timeBonus = 300;
+  } else if (won && runTime <= 50) {
+    timeBonus = 100;
+  }
+
+  const totalScore =
+    reindeerPoints + mintPoints + herdBonus + timeBonus;
+
+  // SAVE ACT 2 RESULT FOR STORY MODE
+  if (isStoryMode && won) {
     const result = {
       playerName: storyPlayer,
       sessionID: storySession,
       act: 2,
       reindeerRescued: count,
-      score: count,
+      mintsCollected: mintsCollected,
+      reindeerPoints: reindeerPoints,
+      mintPoints: mintPoints,
+      herdBonus: herdBonus,
+      timeBonus: timeBonus,
+      score: totalScore,
       runTime: Number(runTime.toFixed(1)),
-      won: won,
-      completed: true
+      won: true,
+      completed: true,
+      achievements: ["FULL HERD"]
     };
 
     localStorage.setItem(
@@ -645,6 +672,10 @@ requestAnimationFrame(loop);
       JSON.stringify(result)
     );
   }
+
+  const bestTimeText = bestTime !== null
+    ? bestTime.toFixed(1) + 's'
+    : '--';
 
   modal.innerHTML = `
     <div class="modal-card">
@@ -656,57 +687,49 @@ requestAnimationFrame(loop);
         ? 'Santa hitched up the whole team in <strong>' + runTime.toFixed(1) + 's</strong>!'
         : 'You rescued <strong>' + count + ' / 9 reindeer</strong> in ' + runTime.toFixed(1) + 's.'}</p>
 
+      <div style="background:#0f172a;padding:12px;border-radius:8px;color:#f8fafc;text-align:left;">
+        <p>Reindeer rescued: <strong>${reindeerPoints}</strong></p>
+        <p>Peppermints collected: <strong>${mintPoints}</strong></p>
+        <p>Full herd bonus: <strong>${herdBonus}</strong></p>
+        <p>Time bonus: <strong>${timeBonus}</strong></p>
+        <hr>
+        <h2 style="color:#4ade80;text-align:center;">
+          TOTAL SCORE: ${totalScore}
+        </h2>
+      </div>
+
       <p style="background:#0f172a;padding:10px;border-radius:8px;color:#38bdf8;">
-        <strong>Personal Best:</strong> ${bestReindeer} / 9 Reindeer &nbsp;|&nbsp; Fastest Clear: ${bestTimeText}
+        <strong>Personal Best:</strong> ${bestReindeer} / 9 Reindeer
+        &nbsp;|&nbsp; Fastest Clear: ${bestTimeText}
       </p>
 
-      <button id="restart-btn" type="button"
-        disabled
-        style="margin-top:12px;padding:12px 28px;font-size:1.1rem;font-weight:bold;background:#475569;color:#cbd5e1;border:none;border-radius:10px;cursor:not-allowed;">
-        WAIT...
-      </button>
-
-      ${isStoryMode ? `
-        <button id="return-story-btn" type="button"
-          style="margin-top:12px;padding:12px 28px;font-size:1rem;font-weight:bold;background:#16a34a;color:#fff;border:none;border-radius:10px;cursor:pointer;">
-          RETURN TO STORY MODE
-        </button>
-      ` : ''}
+      ${isStoryMode && won
+        ? '<button id="return-story-btn" type="button" style="margin-top:12px;padding:12px 20px;font-size:1rem;font-weight:bold;background:#16a34a;color:#fff;border:none;border-radius:10px;cursor:pointer;">RETURN TO STORY MODE</button>'
+        : '<button id="restart-btn" type="button" disabled style="margin-top:12px;padding:12px 28px;font-size:1.1rem;font-weight:bold;background:#475569;color:#cbd5e1;border:none;border-radius:10px;cursor:not-allowed;">WAIT...</button>'}
     </div>
   `;
 
   modal.style.display = 'flex';
 
-  // Return to Story Mode
-  const returnButton = document.getElementById('return-story-btn');
-
-  if (returnButton) {
-    returnButton.addEventListener('click', () => {
+  if (isStoryMode && won) {
+    document.getElementById('return-story-btn').addEventListener('click', () => {
       window.location.href =
-        "story-mode.html?act2=complete&session=" +
+        'story-mode.html?act2=complete&session=' +
         encodeURIComponent(storySession);
     });
+  } else {
+    // 1.5-second delay before restart is allowed
+    setTimeout(() => {
+      canRestart = true;
+      const btn = document.getElementById('restart-btn');
+
+      if (btn) {
+        btn.disabled = false;
+        btn.style.background = '#16a34a';
+        btn.style.color = '#fff';
+        btn.style.cursor = 'pointer';
+        btn.textContent = 'FLY AGAIN (OR PRESS SPACE)';
+      }
+    }, 1500);
   }
-
-  // Existing restart delay
-  setTimeout(() => {
-    canRestart = true;
-
-    const btn = document.getElementById('restart-btn');
-
-    if (btn) {
-      btn.disabled = false;
-      btn.style.background = '#16a34a';
-      btn.style.color = '#fff';
-      btn.style.cursor = 'pointer';
-      btn.textContent = 'FLY AGAIN (OR PRESS SPACE)';
-    }
-  }, 1500);
-}
-
-  document.addEventListener('click', (e) => {
-    if (!e.target) return;
-    if (e.target.id === 'start-btn') startGame();
-    if (e.target.id === 'restart-btn' && canRestart) startGame();
-  });
 }
