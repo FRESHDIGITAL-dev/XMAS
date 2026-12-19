@@ -733,3 +733,4 @@ requestAnimationFrame(loop);
     }, 1500);
   }
 }
+document.getElementById("start-btn").addEventListener("click", startGame);
