@@ -464,6 +464,38 @@ function showAct2Complete() {
 // ACT 3 FINAL COMPLETION
 // ==================================
 
+const finalEndingScenes = [
+  {
+    image: "images/act3-ending-01.png",
+    title: "THE NORTH POLE IS SAVED!",
+    text: "The final challenge is over! The workshop is running, the reindeer are ready, and Christmas is back on track. The North Pole celebrates its newest hero!"
+  },
+  {
+    image: "images/act3-ending-02.png",
+    title: "A CHRISTMAS TO REMEMBER!",
+    text: "Santa's sleigh takes to the skies. Gifts are delivered, the bells are ringing, and Christmas magic fills the night. Thanks to you, Christmas is saved!"
+  }
+];
+
+let finalEndingFrame = 0;
+
+function showFinalEndingFrame(index) {
+  finalEndingFrame = index;
+
+  const frame = finalEndingScenes[index];
+
+  document.getElementById("final-frame-number").textContent =
+    "SCENE " + (index + 1) + " OF 2";
+
+  document.getElementById("final-scene-image").src = frame.image;
+  document.getElementById("final-scene-title").textContent = frame.title;
+  document.getElementById("final-scene-text").textContent = frame.text;
+
+  document.getElementById("final-back-button").disabled = index === 0;
+
+  document.getElementById("final-next-button").textContent =
+    index === 0 ? "NEXT SCENE ▶" : "ENDING COMPLETE";
+}
 function showAct3Complete() {
   const result = JSON.parse(
     localStorage.getItem("xmasfam_act3_result") || "null"
@@ -533,6 +565,7 @@ function showAct3Complete() {
 
   document.getElementById("final-total-score").textContent =
     currentAdventure.totalScore;
+  showFinalEndingFrame(0);
 }
 
 // ==================================
@@ -670,4 +703,17 @@ document.getElementById("continueAct3Button")
     storyScene.style.display = "block";
 
     showScene(currentScene);
+  });
+document.getElementById("final-back-button")
+  .addEventListener("click", () => {
+    if (finalEndingFrame > 0) {
+      showFinalEndingFrame(finalEndingFrame - 1);
+    }
+  });
+
+document.getElementById("final-next-button")
+  .addEventListener("click", () => {
+    if (finalEndingFrame < 1) {
+      showFinalEndingFrame(finalEndingFrame + 1);
+    }
   });
