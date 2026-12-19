@@ -2,6 +2,12 @@
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
 
+  // STORY MODE CONNECTION
+const storyParams = new URLSearchParams(window.location.search);
+const isStoryMode = storyParams.get("story") === "1";
+const storyPlayer = storyParams.get("player") || "Player";
+const storySession = storyParams.get("session") || "";
+
   // --- SAFE UNICODE ICONS ---
   const ICON_SLEIGH = '\u{1F6F7}';
   const ICON_SANTA = '\u{1F385}';
@@ -602,50 +608,101 @@ lastTime = performance.now();
 requestAnimationFrame(loop);
 }
   function endGame(won) {
-    gameActive = false;
-    stopThrustSound();
-    canRestart = false;
+  gameActive = false;
+  stopThrustSound();
+  canRestart = false;
 
-    // Save High Scores to Browser localStorage
-    const count = sleigh.rescued.length;
-    if (count > bestReindeer) {
-      bestReindeer = count;
-      localStorage.setItem('sleigh_best_deer', bestReindeer);
-    }
-    if (won && (bestTime === null || runTime < bestTime)) {
-      bestTime = runTime;
-      localStorage.setItem('sleigh_best_time', bestTime.toFixed(1));
-    }
+  const count = sleigh.rescued.length;
 
-    const bestTimeText = bestTime ? bestTime.toFixed(1) + 's' : '--';
-
-    modal.innerHTML = `
-      <div class="modal-card">
-        <h1>${won ? ICON_TREE + ' All 9 Reindeer Rescued! ' + ICON_TREE : ICON_BOOM + ' Sleigh Grounded! ' + ICON_BOOM}</h1>
-        <p>${won
-          ? 'Santa hitched up the whole team in <strong>' + runTime.toFixed(1) + 's</strong>!'
-          : 'You rescued <strong>' + count + ' / 9 reindeer</strong> in ' + runTime.toFixed(1) + 's.'}</p>
-        <p style="background:#0f172a;padding:10px;border-radius:8px;color:#38bdf8;">
-          <strong>Personal Best:</strong> ${bestReindeer} / 9 Reindeer &nbsp;|&nbsp; Fastest Clear: ${bestTimeText}
-        </p>
-        <button id="restart-btn" type="button" disabled style="margin-top:12px;padding:12px 28px;font-size:1.1rem;font-weight:bold;background:#475569;color:#cbd5e1;border:none;border-radius:10px;cursor:not-allowed;">WAIT...</button>
-      </div>
-    `;
-    modal.style.display = 'flex';
-
-    // 1.5-second delay so holding Spacebar doesn't skip the end screen
-    setTimeout(() => {
-      canRestart = true;
-      const btn = document.getElementById('restart-btn');
-      if (btn) {
-        btn.disabled = false;
-        btn.style.background = '#16a34a';
-        btn.style.color = '#fff';
-        btn.style.cursor = 'pointer';
-        btn.textContent = 'FLY AGAIN (OR PRESS SPACE)';
-      }
-    }, 1500);
+  // Save high scores
+  if (count > bestReindeer) {
+    bestReindeer = count;
+    localStorage.setItem('sleigh_best_deer', bestReindeer);
   }
+
+  if (won && (bestTime === null || runTime < bestTime)) {
+    bestTime = runTime;
+    localStorage.setItem('sleigh_best_time', bestTime.toFixed(1));
+  }
+
+  const bestTimeText = bestTime ? bestTime.toFixed(1) + 's' : '--';
+
+  // Save Act 2 result for Story Mode
+  if (isStoryMode) {
+    const result = {
+      playerName: storyPlayer,
+      sessionID: storySession,
+      act: 2,
+      reindeerRescued: count,
+      score: count,
+      runTime: Number(runTime.toFixed(1)),
+      won: won,
+      completed: true
+    };
+
+    localStorage.setItem(
+      "xmasfam_act2_result",
+      JSON.stringify(result)
+    );
+  }
+
+  modal.innerHTML = `
+    <div class="modal-card">
+      <h1>${won
+        ? ICON_TREE + ' All 9 Reindeer Rescued! ' + ICON_TREE
+        : ICON_BOOM + ' Sleigh Grounded! ' + ICON_BOOM}</h1>
+
+      <p>${won
+        ? 'Santa hitched up the whole team in <strong>' + runTime.toFixed(1) + 's</strong>!'
+        : 'You rescued <strong>' + count + ' / 9 reindeer</strong> in ' + runTime.toFixed(1) + 's.'}</p>
+
+      <p style="background:#0f172a;padding:10px;border-radius:8px;color:#38bdf8;">
+        <strong>Personal Best:</strong> ${bestReindeer} / 9 Reindeer &nbsp;|&nbsp; Fastest Clear: ${bestTimeText}
+      </p>
+
+      <button id="restart-btn" type="button"
+        disabled
+        style="margin-top:12px;padding:12px 28px;font-size:1.1rem;font-weight:bold;background:#475569;color:#cbd5e1;border:none;border-radius:10px;cursor:not-allowed;">
+        WAIT...
+      </button>
+
+      ${isStoryMode ? `
+        <button id="return-story-btn" type="button"
+          style="margin-top:12px;padding:12px 28px;font-size:1rem;font-weight:bold;background:#16a34a;color:#fff;border:none;border-radius:10px;cursor:pointer;">
+          RETURN TO STORY MODE
+        </button>
+      ` : ''}
+    </div>
+  `;
+
+  modal.style.display = 'flex';
+
+  // Return to Story Mode
+  const returnButton = document.getElementById('return-story-btn');
+
+  if (returnButton) {
+    returnButton.addEventListener('click', () => {
+      window.location.href =
+        "story-mode.html?act2=complete&session=" +
+        encodeURIComponent(storySession);
+    });
+  }
+
+  // Existing restart delay
+  setTimeout(() => {
+    canRestart = true;
+
+    const btn = document.getElementById('restart-btn');
+
+    if (btn) {
+      btn.disabled = false;
+      btn.style.background = '#16a34a';
+      btn.style.color = '#fff';
+      btn.style.cursor = 'pointer';
+      btn.textContent = 'FLY AGAIN (OR PRESS SPACE)';
+    }
+  }, 1500);
+}
 
   document.addEventListener('click', (e) => {
     if (!e.target) return;
