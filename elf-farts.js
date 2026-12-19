@@ -335,7 +335,7 @@ const storySession = storyParams.get("session") || "";
       JSON.stringify(result)
     );
   }
-
+document.getElementById("start-btn").addEventListener("click", startGame);
   modal.innerHTML = `
     <div class="modal-card">
       <h1>🎄 Shift Complete! 🎄</h1>
