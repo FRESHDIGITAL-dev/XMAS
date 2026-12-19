@@ -1,4 +1,4 @@
-{
+
   // --- WEB AUDIO SYNTHESIZER ---
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   let audioCtx;
