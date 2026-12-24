@@ -520,18 +520,6 @@ saveAdventure(currentAdventure);
   document.getElementById("act3-player-message").textContent =
     currentAdventure.playerName + ", you saved Christmas!";
 
-  document.getElementById("act3-racer").textContent =
-    result.racer;
-
-  document.getElementById("act3-place").textContent =
-    result.place === 1 ? "1st Place" : "2nd Place";
-
-  document.getElementById("act3-time").textContent =
-    result.runTime;
-
-  document.getElementById("act3-score").textContent =
-    result.score;
-
   document.getElementById("final-act1-score").textContent =
     currentAdventure.scores.act1;
 
