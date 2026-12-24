@@ -543,7 +543,8 @@ saveAdventure(currentAdventure);
 
   document.getElementById("final-total-score").textContent =
     currentAdventure.totalScore;
-  showFinalEndingFrame(0);
+  document.getElementById("final-scene-image").src =
+  "images/act3-final-loop.gif";
 }
 
 // ==================================
