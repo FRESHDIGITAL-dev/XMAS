@@ -729,18 +729,3 @@ document.getElementById("final-next-button")
       showFinalEndingFrame(finalEndingFrame + 1);
     }
   });
-// FINAL ENDING NAVIGATION
-
-document.getElementById("final-back-button")
-  .addEventListener("click", () => {
-    if (finalEndingFrame > 0) {
-      showFinalEndingFrame(finalEndingFrame - 1);
-    }
-  });
-
-document.getElementById("final-next-button")
-  .addEventListener("click", () => {
-    if (finalEndingFrame < finalEndingScenes.length - 1) {
-      showFinalEndingFrame(finalEndingFrame + 1);
-    }
-  });
