@@ -107,7 +107,7 @@ let typingComplete = false;
 let currentDialogue = "";
 
 // TYPEWRITER SOUND
-const typewriterAudio ("audio/type1.wav");
+const typewriterAudio = new Audio("audio/type1.wav");
 typewriterAudio.loop = true;
 typewriterAudio.volume = 0.25;
 
