@@ -106,6 +106,11 @@ let typingTimer = null;
 let typingComplete = false;
 let currentDialogue = "";
 
+// TYPEWRITER SOUND
+const typewriterAudio ("audio/type1.wav");
+typewriterAudio.loop = true;
+typewriterAudio.volume = 0.25;
+
 // ==================================
 // SAVE SYSTEM
 // ==================================
@@ -193,6 +198,8 @@ function typeDialogue(message) {
   nextSceneButton.textContent = "SKIP TEXT ▼";
 
   let position = 0;
+  typewriterAudio.currentTime = 0;
+  typewriterAudio.play().catch(() => {});
 
   typingTimer = setInterval(() => {
     sceneText.textContent += message.charAt(position);
@@ -200,6 +207,8 @@ function typeDialogue(message) {
 
     if (position >= message.length) {
       clearInterval(typingTimer);
+      typewriterAudio.pause();
+      typewriterAudio.currentTime = 0;
       typingComplete = true;
       nextSceneButton.textContent = "CONTINUE ▶";
     }
@@ -208,7 +217,9 @@ function typeDialogue(message) {
 
 function revealDialogue() {
   clearInterval(typingTimer);
-
+ typewriterAudio.pause();
+      typewriterAudio.currentTime = 0;
+  
   sceneText.textContent = currentDialogue;
   typingComplete = true;
 
