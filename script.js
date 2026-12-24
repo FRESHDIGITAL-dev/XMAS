@@ -631,6 +631,7 @@ if (madlibForm) {
     madlibResult.classList.add("hidden");
     madlibForm.classList.remove("hidden");
   });
+}
 // --- 6. RANDOM NON-TRADITIONAL CAMEOS (MAX 2 ON SCREEN) ---
 const cameoGuests = [
   { name: "John McClane 🏢", msg: "What's your favorite Xmas movie, and why is it Die Hard?!" },
@@ -706,4 +707,3 @@ function spawnRandomCameo() {
 // Spawn first cameo after 3s, then check randomly every 6.5s
 setTimeout(spawnRandomCameo, 3000);
 setInterval(spawnRandomCameo, 6500);
-}
