@@ -705,5 +705,8 @@ function spawnRandomCameo() {
 }
 
 // Spawn first cameo after 3s, then check randomly every 6.5s
-setTimeout(spawnRandomCameo, 3000);
+setTimeout(() => {
+  console.log("CAMEO TEST RUNNING");
+  spawnRandomCameo();
+}, 3000);
 setInterval(spawnRandomCameo, 6500);
