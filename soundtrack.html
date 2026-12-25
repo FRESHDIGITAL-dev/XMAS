@@ -177,6 +177,28 @@ body {
   transform: scale(.94);
 }
 
+/* LYRICS BUTTON */
+
+.lyrics-btn {
+  border: 1px solid rgba(255,227,142,.8);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: rgba(3,31,17,.9);
+  color: #ffe38e;
+  font-size: clamp(7px, 1.3vw, 12px);
+  font-weight: bold;
+  letter-spacing: .12em;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,227,142,.25);
+  transition: .2s ease;
+}
+
+.lyrics-btn:hover {
+  background: #d91b32;
+  color: white;
+  box-shadow: 0 0 15px rgba(255,227,142,.5);
+}
+
 .player-status {
   margin-top: 17px;
   min-height: 22px;
@@ -231,6 +253,106 @@ body {
   box-shadow: 0 0 18px rgba(255,215,100,.55);
 }
 
+/* LYRICS SIDE PANEL */
+
+.lyrics-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.lyrics-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lyrics-panel {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  width: min(440px, 92vw);
+  height: 100vh;
+  height: 100dvh;
+  padding: 25px;
+  overflow-y: auto;
+  background:
+    linear-gradient(145deg, rgba(5,48,27,.98), rgba(2,20,12,.99));
+  border-left: 5px solid #d91b32;
+  box-shadow: -15px 0 45px rgba(0,0,0,.55);
+  transform: translateX(105%);
+  transition: transform .35s ease;
+}
+
+.lyrics-panel.open {
+  transform: translateX(0);
+}
+
+.lyrics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,227,142,.3);
+}
+
+.lyrics-kicker {
+  color: #ffe38e;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  margin-bottom: 6px;
+}
+
+.lyrics-heading {
+  color: #fff;
+  font-size: 1.35rem;
+  letter-spacing: .06em;
+}
+
+.lyrics-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,227,142,.6);
+  border-radius: 50%;
+  background: rgba(217,27,50,.8);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.lyrics-close:hover {
+  background: #ff334b;
+}
+
+.lyrics-content {
+  padding: 22px 5px 35px;
+  color: #f5f0df;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.lyrics-content .section-label {
+  display: block;
+  margin: 23px 0 8px;
+  color: #ffe38e;
+  font-family: system-ui, sans-serif;
+  font-size: .75rem;
+  font-weight: bold;
+  letter-spacing: .15em;
+}
+
+.lyrics-content .section-label:first-child {
+  margin-top: 0;
+}
+
 @media (max-width: 500px) {
   body {
     padding: 85px 10px 25px;
@@ -247,6 +369,16 @@ body {
   .track-pick {
     padding: 8px 11px;
     font-size: .72rem;
+  }
+
+  .lyrics-panel {
+    width: 100%;
+    padding: 20px;
+    border-left-width: 4px;
+  }
+
+  .lyrics-content {
+    font-size: .95rem;
   }
 }
 </style>
@@ -291,8 +423,12 @@ body {
             aria-label="Next track">▶▶</button>
 
         </div>
-      </div>
 
+        <button class="lyrics-btn" id="lyricsBtn">
+          LYRICS
+        </button>
+
+      </div>
     </div>
   </div>
 
@@ -317,6 +453,27 @@ body {
   </a>
 
 </main>
+
+<!-- LYRICS PANEL -->
+
+<div class="lyrics-overlay" id="lyricsOverlay"></div>
+
+<aside class="lyrics-panel" id="lyricsPanel"
+  aria-hidden="true">
+
+  <div class="lyrics-header">
+    <div>
+      <div class="lyrics-kicker">XMASFAM • NORTH POLE RADIO</div>
+      <h2 class="lyrics-heading" id="lyricsTitle">LYRICS</h2>
+    </div>
+
+    <button class="lyrics-close" id="lyricsClose"
+      aria-label="Close lyrics">×</button>
+  </div>
+
+  <div class="lyrics-content" id="lyricsContent"></div>
+
+</aside>
 
 <audio id="jukeboxAudio" preload="metadata"></audio>
 
