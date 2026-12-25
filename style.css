@@ -785,10 +785,6 @@ body, html {
 
 /* --- XMAS WALL: OWN MESSAGE DELETE BUTTON --- */
 
-.wall-note {
-  position: relative;
-}
-
 .wall-note-delete {
   position: absolute;
   top: -9px;
