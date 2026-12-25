@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062515">
+  <title>Reindeer Ring Toss | XmasFam</title>
+  <link rel="stylesheet" href="reindeer-ringtoss.css">
+</head>
+<body>
+  <div class="metallic-base" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="XmasFam home">
+      <span class="brand-mark">✦</span>
+      <span>XMAS<span class="brand-accent">FAM</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="season-tag">2026 FAMILY CHRISTMAS GAMES</span>
+      <button class="snowflake-btn" id="snowflakeBtn" aria-label="Open page menu" aria-expanded="false">
+        <svg viewBox="0 0 100 100" class="snowflake-icon" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M50 8v84M13.6 29l72.8 42M13.6 71l72.8-42"/>
+            <path d="M40 20l10 10 10-10M40 80l10-10 10 10M20 42l12-2-4-12M80 58l-12 2 4 12M28 72l4-12-12-2M72 28l-4 12 12 2"/>
+          </g><path d="M50 41l9 9-9 9-9-9z" fill="currentColor"/>
+        </svg>
+        <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
+      </button>
+      <nav class="candycane-dropdown" id="pageMenu">
+        <a href="#overview">Game overview</a>
+        <a href="#rules">Rules & scoring</a>
+        <a href="#registration">Player sign-up</a>
+        <a href="#teams">Teams</a>
+        <a href="#game-control">Game control</a>
+        <a href="#leaderboard">Scoreboard & records</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE XMASFAM SHOWDOWN <span class="eyebrow-line"></span></div>
+        <h1>REINDEER<br><span>RING TOSS</span></h1>
+        <p class="hero-subtitle">Lock in your team. Take aim. Make those antlers count.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#registration">Sign up to play <span>↗</span></a>
+          <a class="btn btn-glass" href="#rules">Read the rules</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo halo-one"></div><div class="halo halo-two"></div>
+        <div class="antler-emblem">
+          <div class="antler antler-left"><i></i><i></i><i></i></div>
+          <div class="antler antler-right"><i></i><i></i><i></i></div>
+          <div class="reindeer-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="nose"></span></div>
+          <div class="ring ring-red"></div><div class="ring ring-gold"></div><div class="ring ring-green"></div>
+        </div>
+        <div class="hero-stamp"><span>12</span><small>RINGS<br>IN PLAY</small></div>
+      </div>
+      <div class="hero-bottom"><span>★</span> TWO-PLAYER TEAMS ONLY <span>★</span> GOOD LUCK OUT THERE <span>★</span></div>
+    </section>
+
+    <section class="quick-stats" aria-label="Game facts">
+      <div class="stat"><strong>12</strong><span>RINGS</span></div>
+      <div class="stat"><strong>2</strong><span>PLAYERS PER TEAM</span></div>
+      <div class="stat"><strong>3</strong><span>RING COLOURS</span></div>
+      <div class="stat"><strong>20<span class="stat-unit">s</span></strong><span>ROUND TIMERS</span></div>
+    </section>
+
+    <section class="section-block" id="rules">
+      <div class="section-heading">
+        <div><div class="eyebrow">KNOW BEFORE YOU THROW</div><h2>THE RULEBOOK</h2></div>
+        <p>Every ring matters. Every second counts.</p>
+      </div>
+      <div class="rules-grid">
+        <article class="candy-card rules-main">
+          <div class="card-inner">
+            <div class="card-kicker">01 / THE SETUP</div>
+            <h3>12 rings. Two reindeer. One winning team.</h3>
+            <p>Each team has two players. One wears the inflatable antler hat and acts as the catcher while their teammate tosses the rings. The game uses twelve colour-coded rings.</p>
+            <div class="ring-legend">
+              <div class="ring-item"><span class="ring-dot green"></span><strong>4 Green</strong><small>5 points each</small></div>
+              <div class="ring-item"><span class="ring-dot yellow"></span><strong>4 Yellow</strong><small>10 points each</small></div>
+              <div class="ring-item"><span class="ring-dot red"></span><strong>4 Red</strong><small>15 points each</small></div>
+            </div>
+            <div class="ribbon-note"><span class="ribbon-icon">✦</span><span><strong>Ribbon Red</strong> is worth 20 points.</span></div>
+          </div>
+        </article>
+        <article class="candy-card penalty-card">
+          <div class="card-inner">
+            <div class="card-kicker">02 / THE PENALTY</div>
+            <div class="penalty-number">−5</div>
+            <h3>Antler Drop</h3>
+            <p>If the antler hat drops during play, the team receives a five-point deduction.</p>
+            <div class="penalty-rule">KEEP THOSE ANTLERS ON!</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="round-grid">
+        <article class="candy-card round-card">
+          <div class="card-inner">
+            <div class="round-number">ROUND 01</div><h3>Tosser & Catcher</h3>
+            <p>Two timed turns. Scores carry forward.</p>
+            <div class="turn-row"><span class="turn-time">20s</span><div><strong>Tosser</strong><small>One player throws while their teammate catches.</small></div></div>
+            <div class="turn-row"><span class="turn-time">20s</span><div><strong>Catcher</strong><small>Swap roles for the second turn.</small></div></div>
+          </div>
+        </article>
+        <article class="candy-card round-card">
+          <div class="card-inner">
+            <div class="round-number">ROUND 02</div><h3>Own Catcher / Opponent Catcher</h3>
+            <p>Keep the rings flying, with a different target.</p>
+            <div class="turn-row"><span class="turn-time">20s</span><div><strong>Own catcher</strong><small>Play with your own teammate as catcher.</small></div></div>
+            <div class="turn-row"><span class="turn-time">20s</span><div><strong>Opponent catcher</strong><small>Opponent may use slow head sway only. No hand blocks.</small></div></div>
+            <div class="small-callout">Uneven teams are resolved with the Ref's Call.</div>
+          </div>
+        </article>
+        <article class="candy-card round-card finals-card">
+          <div class="card-inner">
+            <div class="round-number">THE FINALS</div><h3>First to land all 12</h3>
+            <p>The final is a race. Complete the full set of rings first to win.</p>
+            <div class="headstart"><strong>+5s</strong><span>Head start for every 5-point lead, capped at 15 seconds.</span></div>
+            <div class="small-callout gold-callout">Winning time is logged as a speed record.</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="candy-card ref-card">
+        <div class="card-inner ref-inner">
+          <div><div class="card-kicker">REF'S CALL</div><h3>Uneven-team resolver</h3><p>When team numbers don't line up, the Ref selects the fair-play format.</p></div>
+          <div class="ref-options">
+            <div><span>01</span><strong>Bubble Wildcard</strong></div>
+            <div><span>02</span><strong>#1 Seed Bye</strong></div>
+            <div><span>03</span><strong>3-Team Triangle</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="registration">
+      <div class="section-heading">
+        <div><div class="eyebrow">GET IN THE GAME</div><h2>PLAYER SIGN-UP</h2></div>
+        <p>Bring a teammate or sign up solo. Every team has exactly two players.</p>
+      </div>
+      <div class="registration-layout">
+        <div class="candy-card registration-card">
+          <div class="card-inner">
+            <div class="card-kicker">PLAYER REGISTRATION</div>
+            <div class="registration-switch" role="tablist" aria-label="Registration type">
+              <button class="reg-tab active" type="button" data-reg-type="pair" role="tab" aria-selected="true">We're a pair</button>
+              <button class="reg-tab" type="button" data-reg-type="solo" role="tab" aria-selected="false">I'm solo</button>
+            </div>
+            <form id="registrationForm">
+              <input type="hidden" id="registrationType" value="pair">
+              <div class="form-field" id="teamNameField"><label for="teamName">Team name</label><input id="teamName" maxlength="28" placeholder="e.g. The Jingle Bells" required></div>
+              <div class="form-field"><label for="playerOne">Player 1 name</label><input id="playerOne" maxlength="22" placeholder="Enter player name" autocomplete="name" required></div>
+              <div class="form-field" id="playerTwoField"><label for="playerTwo">Player 2 name</label><input id="playerTwo" maxlength="22" placeholder="Enter teammate's name" required></div>
+              <p class="form-hint" id="registrationHint">Register together and choose your team name.</p>
+              <button class="btn btn-red form-submit" type="submit">Register players <span>↗</span></button>
+              <p class="form-message" id="registrationMessage" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <aside class="registration-aside">
+          <div class="aside-icon">❄</div><h3>How team sign-up works</h3>
+          <ul>
+            <li><span>✓</span> Register as a pair and choose your team name.</li>
+            <li><span>✓</span> Or sign up as a solo player.</li>
+            <li><span>✓</span> Solo players are randomly paired by the host.</li>
+            <li><span>✓</span> Every confirmed team has exactly two players.</li>
+          </ul>
+          <div class="aside-footnote">Solo players who are waiting for a partner will appear in the unassigned list.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block" id="teams">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE LINE-UP</div><h2>TEAMS & PLAYERS</h2></div>
+        <span class="live-label"><i></i> LOCAL PREVIEW</span>
+      </div>
+      <div class="teams-layout">
+        <div class="candy-card teams-card"><div class="card-inner">
+          <div class="list-heading"><h3>Registered teams</h3><span class="count-pill" id="teamCount">0 TEAMS</span></div>
+          <div id="teamsList" class="teams-list"><div class="empty-state">No teams registered yet. Be the first to sign up!</div></div>
+        </div></div>
+        <div class="candy-card solo-card"><div class="card-inner">
+          <div class="list-heading"><h3>Waiting for a teammate</h3><span class="count-pill" id="soloCount">0 PLAYERS</span></div>
+          <div id="soloList" class="solo-list"><div class="empty-state">No solo players waiting.</div></div>
+          <div class="host-only team-tools hidden">
+            <button class="btn btn-small btn-gold" id="pairSoloBtn" type="button">Randomly pair solo players</button>
+            <p>Pairs waiting for a teammate will be matched when the host runs this.</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section-block host-section" id="game-control">
+      <div class="section-heading">
+        <div><div class="eyebrow">OFFICIAL GAME DESK</div><h2>HOST CONTROLS</h2></div>
+        <button class="mode-toggle" id="hostModeBtn" type="button" aria-pressed="false"><span class="mode-dot"></span> Host mode: OFF</button>
+      </div>
+      <div class="host-lock" id="hostLock"><span class="lock-icon">♙</span><div><strong>Host controls are locked</strong><p>Turn on Host mode on the event laptop to manage the game preview.</p></div></div>
+      <div class="host-tools hidden" id="hostTools">
+        <div class="host-grid">
+          <div class="candy-card"><div class="card-inner">
+            <div class="card-kicker">ROUND TIMER</div><div class="timer-display" id="timerDisplay">00:20</div>
+            <div class="timer-presets"><button type="button" data-seconds="20" class="preset active">20 sec</button><button type="button" data-seconds="5" class="preset">5 sec</button><button type="button" data-seconds="15" class="preset">15 sec</button></div>
+            <div class="timer-actions"><button class="btn btn-red" id="timerStart" type="button">Start</button><button class="btn btn-glass" id="timerPause" type="button">Pause</button><button class="btn btn-glass" id="timerReset" type="button">Reset</button></div>
+            <div class="timer-caption" id="timerCaption">Ready for the next turn</div>
+          </div></div>
+          <div class="candy-card"><div class="card-inner">
+            <div class="card-kicker">OFFICIAL SCORING</div>
+            <label class="form-label" for="scoreTeam">Select team</label><select id="scoreTeam"><option value="">Choose a team</option></select>
+            <div class="score-buttons">
+              <button type="button" data-points="5" class="score-btn green-score">+5 <small>Green</small></button>
+              <button type="button" data-points="10" class="score-btn yellow-score">+10 <small>Yellow</small></button>
+              <button type="button" data-points="15" class="score-btn red-score">+15 <small>Red</small></button>
+              <button type="button" data-points="20" class="score-btn ribbon-score">+20 <small>Ribbon Red</small></button>
+              <button type="button" data-points="-5" class="score-btn penalty-score">−5 <small>Antler drop</small></button>
+            </div>
+            <div class="manual-score"><label class="form-label" for="manualPoints">Other adjustment</label><div><input type="number" id="manualPoints" value="0"><button class="btn btn-small btn-gold" id="applyManualScore" type="button">Apply</button></div></div>
+          </div></div>
+        </div>
+        <div class="candy-card host-bottom-card"><div class="card-inner host-bottom-inner">
+          <div><div class="card-kicker">REF'S CALL</div><h3>Choose an uneven-team format</h3><p>Use when the host needs to resolve an uneven team draw.</p></div>
+          <div class="ref-host-controls"><select id="refCall"><option value="">Select Ref's Call</option><option>Bubble Wildcard</option><option>#1 Seed Bye</option><option>3-Team Triangle</option></select><button class="btn btn-small btn-gold" id="applyRefCall" type="button">Set format</button><span id="refStatus" class="form-message"></span></div>
+        </div></div>
+        <div class="host-footer-actions"><button class="text-button" id="resetScoresBtn" type="button">Reset scores</button><button class="text-button danger-text" id="clearPreviewBtn" type="button">Clear local preview data</button></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="leaderboard">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE NORTH POLE STANDINGS</div><h2>LIVE SCOREBOARD</h2></div>
+        <span class="live-label"><i></i> THIS DEVICE ONLY</span>
+      </div>
+      <div class="candy-card leaderboard-card"><div class="card-inner">
+        <div class="leaderboard-top"><div><div class="card-kicker">CURRENT STANDINGS</div><h3>Who's leading the pack?</h3></div><div class="scoreboard-badge">🏆 <span id="leaderBadge">AWAITING PLAYERS</span></div></div>
+        <div id="leaderboardList" class="leaderboard-list"><div class="empty-state">The scoreboard will light up when teams register.</div></div>
+      </div></div>
+      <div class="records-grid">
+        <div class="candy-card record-card"><div class="card-inner"><div class="card-kicker">FASTEST FINALS TIME</div><div class="record-value" id="fastestTime">—</div><p>First team to land all 12 rings wins. Winning time can be recorded by the host.</p><button class="text-button host-only hidden" id="recordTimeBtn" type="button">Record winning time</button></div></div>
+        <div class="candy-card record-card"><div class="card-inner"><div class="card-kicker">HALL OF FAME</div><div class="record-value">★</div><p id="hallOfFameText">The first champions will earn their place here.</p><div id="hallOfFameList" class="hall-list"></div></div></div>
+      </div>
+    </section>
+
+    <section class="device-note">
+      <span>❄</span><p><strong>Preview build:</strong> Sign-ups, teams and scores are currently saved in this browser only. Firebase will be connected later so guest phones, the host laptop and the TV scoreboard all share the same live event data.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>✦ XMASFAM 2026 ✦</span><span>REINDEER RING TOSS</span><a href="#overview">BACK TO TOP ↑</a></footer>
+
+  <script src="reindeer-ringtoss.js"></script>
+</body>
+</html>

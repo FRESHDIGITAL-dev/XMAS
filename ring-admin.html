@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062515">
+  <title>Reindeer Ring Toss | Host Admin</title>
+  <link rel="stylesheet" href="ring-admin.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <header class="topbar">
+    <a class="brand" href="reindeer-ringtoss.html"><span class="brand-star">✦</span> XMAS<span>FAM</span></a>
+    <div class="topbar-right"><span class="event-tag">2026 FAMILY CHRISTMAS GAMES</span><span class="admin-tag">HOST CONTROL</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="page-intro">
+      <div class="eyebrow">REINDEER RING TOSS / EVENT OPERATIONS</div>
+      <h1>HOST <span>CONTROL</span></h1>
+      <p>Run the matchup, record the points and keep the games moving.</p>
+      <div class="storage-note"><span class="status-dot"></span><span id="storageStatus">Local preview mode · this browser only</span></div>
+    </section>
+
+    <section class="setup-panel panel">
+      <div class="section-head">
+        <div><div class="kicker">01 / MATCHUP SETUP</div><h2>Who's facing off?</h2></div>
+        <span class="small-note" id="teamCount">Loading teams…</span>
+      </div>
+      <div class="matchup-setup">
+        <label>TEAM A<select id="teamA"><option value="">Choose team</option></select></label>
+        <div class="versus">VS</div>
+        <label>TEAM B<select id="teamB"><option value="">Choose team</option></select></label>
+        <button class="btn btn-red" id="loadMatchBtn">Load matchup</button>
+      </div>
+      <div class="active-match-row">
+        <div><span class="kicker">CURRENT MATCHUP</span><strong id="matchName">No matchup loaded</strong></div>
+        <label class="round-select">ROUND / TURN
+          <select id="roundSelect">
+            <option value="Round 1 · Tosser">Round 1 · Tosser</option>
+            <option value="Round 1 · Catcher">Round 1 · Catcher</option>
+            <option value="Round 2 · Own catcher">Round 2 · Own catcher</option>
+            <option value="Round 2 · Opponent catcher">Round 2 · Opponent catcher</option>
+            <option value="Finals">Finals</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Teams are loaded from the registration list on the Reindeer Ring Toss page. If this is a fresh browser, register teams there first.</p>
+    </section>
+
+    <section class="scoreboard panel">
+      <div class="section-head">
+        <div><div class="kicker">02 / LIVE MATCH SCORE</div><h2>Scoreboard</h2></div>
+        <span class="live-pill"><i></i> HOST VIEW</span>
+      </div>
+      <div class="score-columns">
+        <article class="team-score-card" id="teamCardA">
+          <div class="team-label">TEAM A</div><h3 id="teamNameA">—</h3><div class="big-score" id="scoreA">0</div><div class="score-unit">POINTS</div>
+          <div class="team-players" id="playersA">Select a matchup above</div>
+        </article>
+        <div class="score-divider">:</div>
+        <article class="team-score-card" id="teamCardB">
+          <div class="team-label">TEAM B</div><h3 id="teamNameB">—</h3><div class="big-score" id="scoreB">0</div><div class="score-unit">POINTS</div>
+          <div class="team-players" id="playersB">Select a matchup above</div>
+        </article>
+      </div>
+      <div class="score-foot"><span id="leadText">Load a matchup to begin scoring.</span><span id="roundText">No round active</span></div>
+    </section>
+
+    <section class="control-grid">
+      <article class="panel scoring-panel">
+        <div class="section-head">
+          <div><div class="kicker">03 / SCORE ENTRY</div><h2>Scoring controls</h2></div>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Scoring mode">
+          <button class="mode-btn active" data-mode="detailed" type="button">Detailed scoring</button>
+          <button class="mode-btn" data-mode="quick" type="button">Quick total</button>
+        </div>
+        <div id="detailedMode" class="mode-content">
+          <p class="mode-explainer">Tap the team first, then record each ring or penalty as it happens.</p>
+          <label class="target-label">RECORD POINTS FOR
+            <select id="scoringTeam"><option value="A">Team A</option><option value="B">Team B</option></select>
+          </label>
+          <div class="ring-buttons">
+            <button class="ring-btn green" data-points="5" data-stat="green"><strong>+5</strong><span>GREEN RING</span></button>
+            <button class="ring-btn yellow" data-points="10" data-stat="yellow"><strong>+10</strong><span>YELLOW RING</span></button>
+            <button class="ring-btn red" data-points="15" data-stat="red"><strong>+15</strong><span>RED RING</span></button>
+            <button class="ring-btn ribbon" data-points="20" data-stat="ribbon"><strong>+20</strong><span>RIBBON RED</span></button>
+            <button class="ring-btn penalty" data-points="-5" data-stat="drops"><strong>−5</strong><span>ANTLER DROP</span></button>
+          </div>
+          <div class="last-action" id="lastAction">No points recorded yet.</div>
+        </div>
+        <div id="quickMode" class="mode-content hidden">
+          <p class="mode-explainer">Enter each team's total for the current matchup. Use this when the host or referee is too busy to log every ring.</p>
+          <div class="quick-fields">
+            <label>TEAM A TOTAL<input type="number" id="quickA" min="0" step="1" value="0"></label>
+            <label>TEAM B TOTAL<input type="number" id="quickB" min="0" step="1" value="0"></label>
+          </div>
+          <button class="btn btn-red full-btn" id="applyQuickBtn">Apply matchup totals</button>
+          <p class="hint">This sets the current matchup totals, not the event-wide totals. Applying again adjusts by the difference.</p>
+        </div>
+      </article>
+
+      <article class="panel timer-panel">
+        <div class="section-head"><div><div class="kicker">04 / TURN TIMER</div><h2>Clock control</h2></div></div>
+        <div class="timer-label" id="timerLabel">READY FOR NEXT TURN</div>
+        <div class="timer-display" id="timerDisplay">00:20</div>
+        <div class="timer-presets">
+          <button class="preset active" data-seconds="20">20 SEC</button>
+          <button class="preset" data-seconds="15">15 SEC</button>
+          <button class="preset" data-seconds="10">10 SEC</button>
+        </div>
+        <div class="timer-actions">
+          <button class="btn btn-red" id="timerStart">START</button>
+          <button class="btn btn-ghost" id="timerPause">PAUSE</button>
+          <button class="btn btn-ghost" id="timerReset">RESET</button>
+        </div>
+        <p class="hint">Finals head-start timing can be handled here manually. The 5-second-per-5-point rule is shown in the game rules.</p>
+      </article>
+    </section>
+
+    <section class="control-grid lower-grid">
+      <article class="panel">
+        <div class="section-head"><div><div class="kicker">05 / REFEREE</div><h2>Ref's Call</h2></div></div>
+        <label class="stack-label">SELECT FORMAT
+          <select id="refCall">
+            <option value="">No Ref's Call selected</option>
+            <option>Bubble Wildcard</option><option>#1 Seed Bye</option><option>3-Team Triangle</option>
+          </select>
+        </label>
+        <button class="btn btn-ghost" id="saveRefCall">Save Ref's Call</button>
+        <p class="hint" id="refStatus">No format selected.</p>
+      </article>
+      <article class="panel">
+        <div class="section-head"><div><div class="kicker">06 / MATCH RESULT</div><h2>Finish this matchup</h2></div></div>
+        <p class="mode-explainer">When the matchup is over, record the result. This adds a win/loss to the event stats.</p>
+        <label class="stack-label">WINNER
+          <select id="winnerSelect"><option value="">Choose winner</option></select>
+        </label>
+        <button class="btn btn-red full-btn" id="finishMatchBtn">Record match result</button>
+        <p class="hint" id="resultStatus">No result recorded yet.</p>
+      </article>
+    </section>
+
+    <section class="panel stats-panel">
+      <div class="section-head"><div><div class="kicker">07 / EVENT SNAPSHOT</div><h2>Team stats</h2></div><span class="small-note">Updates as results are recorded</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="statMatches">0</strong><span>MATCHES COMPLETED</span></div>
+        <div class="stat-box"><strong id="statWins">0</strong><span>TEAM WINS RECORDED</span></div>
+        <div class="stat-box"><strong id="statRings">0</strong><span>RINGS LOGGED</span></div>
+        <div class="stat-box"><strong id="statDrops">0</strong><span>ANTLER DROPS</span></div>
+      </div>
+      <div id="teamStats" class="team-stats"><div class="empty-state">Team stats will appear once teams are registered.</div></div>
+    </section>
+
+    <footer class="admin-footer">
+      <span>REINDEER RING TOSS · HOST CONTROL</span>
+      <a href="reindeer-ringtoss.html">← Back to game page</a>
+    </footer>
+  </main>
+  <script src="ring-admin.js"></script>
+</body>
+</html>

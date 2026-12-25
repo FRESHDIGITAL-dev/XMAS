@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XMASFAM | Reindeer Ring Toss</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top, #153d2c 0%, #071b15 55%);
+  color: #f5f0dc;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  border-bottom: 2px solid #a78a42;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  color: #d8b85c;
+  font-size: 27px;
+  letter-spacing: 4px;
+  margin: 0;
+  text-shadow: 0 0 12px #b18a2555;
+}
+
+header p {
+  color: #a8c7ae;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 5px 0;
+}
+
+.mode {
+  display: inline-block;
+  background: #245b3d;
+  color: #c9f2c9;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  border: 1px solid #4d9667;
+}
+
+h2 {
+  color: #d8b85c;
+  letter-spacing: 1.5px;
+  font-size: 15px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+/* MAIN DASHBOARD FRAME */
+
+.dashboard-frame {
+  max-width: 1500px;
+  margin: 0 auto 22px;
+  padding: 7px;
+  border-radius: 17px;
+  background: repeating-linear-gradient(
+    45deg,
+    #c92f36 0px,
+    #c92f36 12px,
+    #ffffff 12px,
+    #ffffff 24px
+  );
+  box-shadow:
+    0 0 18px #c92f3640,
+    0 5px 20px #00000066;
+}
+
+.dashboard-inner {
+  background: #091e17;
+  border-radius: 11px;
+  padding: 10px;
+}
+
+/* TOP DASHBOARD */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* LEFT SIDE */
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matchup {
+  padding: 15px 18px;
+  border: 1px solid #a78a42;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #153b2b, #102b21);
+  text-align: center;
+  flex: 1;
+  box-shadow: inset 0 0 18px #00000022;
+}
+
+.match-label {
+  color: #a8c7ae;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.teams {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+}
+
+.team {
+  flex: 1;
+  min-width: 0;
+}
+
+.team h3 {
+  font-size: 17px;
+  color: #f5e7b0;
+  margin: 0 0 3px;
+}
+
+.score {
+  font-size: 48px;
+  font-weight: bold;
+  color: #e5c66b;
+  line-height: 1;
+  text-shadow: 0 0 15px #d8b85c44;
+}
+
+.versus {
+  color: #d34b50;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.timer {
+  font-size: 29px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #ffffff;
+  text-shadow: 0 0 12px #ffffff33;
+}
+
+.timer-label {
+  color: #a8c7ae;
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+/* SCORING LEGEND */
+
+.legend {
+  background: #102b21;
+  border: 1px solid #345b43;
+  border-radius: 9px;
+  padding: 9px 10px;
+}
+
+.legend h2 {
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.ring-values {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ring {
+  flex: 1;
+  min-width: 65px;
+  padding: 7px 4px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.4;
+  border: 1px solid #ffffff33;
+}
+
+.green { background: #246b42; }
+.yellow { background: #b18a25; color: #17150c; }
+.red { background: #8d3030; }
+.ribbon { background: #bd4e66; }
+.penalty { background: #555; }
+
+/* RIGHT SIDE LEADERBOARDS */
+
+.leaderboards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.panel {
+  background: #102b21;
+  border: 1px solid #78343a;
+  border-top: 3px solid #b83239;
+  border-radius: 9px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.leader-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #345b43;
+  font-size: 12px;
+}
+
+.leader-row:last-child {
+  border-bottom: none;
+}
+
+.leader-row strong {
+  color: #e5c66b;
+  white-space: nowrap;
+}
+
+/* LOWER CONTENT */
+
+.section {
+  max-width: 1500px;
+  margin: 0 auto 18px;
+  padding: 18px;
+  background: #102b21;
+  border: 1px solid #78343a;
+  border-top: 3px solid #b83239;
+  border-radius: 10px;
+}
+
+.bracket {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.bracket-team {
+  padding: 11px;
+  background: #193d2d;
+  border-left: 3px solid #c6a64e;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.lower-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 1500px;
+  margin: 0 auto 18px;
+}
+
+.spotlight {
+  text-align: center;
+  padding: 14px;
+  background: #193d2d;
+  border-radius: 7px;
+}
+
+.spotlight .big {
+  font-size: 27px;
+  color: #e5c66b;
+  font-weight: bold;
+}
+
+.spotlight p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.recent-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 3px;
+  border-bottom: 1px solid #345b43;
+  font-size: 12px;
+}
+
+.recent-result:last-child {
+  border-bottom: none;
+}
+
+.recent-result strong {
+  color: #e5c66b;
+  white-space: nowrap;
+}
+
+footer {
+  text-align: center;
+  color: #8ca995;
+  padding: 12px;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bracket {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 10px;
+  }
+
+  .leaderboards,
+  .lower-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .score {
+    font-size: 40px;
+  }
+
+  .team h3 {
+    font-size: 14px;
+  }
+
+  .ring {
+    min-width: 55px;
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>XMASFAM.VIP</h1>
+  <p>REINDEER RING TOSS</p>
+  <div class="mode">TEST MODE</div>
+</header>
+
+<!-- MAIN CANDY CANE FRAME -->
+
+<div class="dashboard-frame">
+<div class="dashboard-inner">
+
+<div class="dashboard">
+
+  <div class="left-column">
+
+    <section class="matchup">
+      <div class="match-label">CURRENT MATCHUP</div>
+
+      <div class="teams">
+        <div class="team">
+          <h3>The Snowballs</h3>
+          <div class="score">85</div>
+        </div>
+
+        <div class="versus">VS</div>
+
+        <div class="team">
+          <h3>The Reindeer</h3>
+          <div class="score">70</div>
+        </div>
+      </div>
+
+      <div class="timer">00:20</div>
+      <div class="timer-label">ROUND TIMER</div>
+    </section>
+
+    <section class="legend">
+      <h2>RING SCORING</h2>
+
+      <div class="ring-values">
+        <div class="ring green">GREEN<br>5 PTS</div>
+        <div class="ring yellow">YELLOW<br>10 PTS</div>
+        <div class="ring red">RED<br>15 PTS</div>
+        <div class="ring ribbon">RIBBON<br>20 PTS</div>
+        <div class="ring penalty">DROP<br>-5 PTS</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="leaderboards">
+
+    <section class="panel">
+      <h2>TEAM LEADERBOARD</h2>
+
+      <div class="leader-row"><span>1. The Snowballs</span><strong>85</strong></div>
+      <div class="leader-row"><span>2. The Reindeer</span><strong>70</strong></div>
+      <div class="leader-row"><span>3. Frosty Crew</span><strong>65</strong></div>
+      <div class="leader-row"><span>4. Candy Canes</span><strong>55</strong></div>
+      <div class="leader-row"><span>5. The Elves</span><strong>45</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>PLAYER LEADERBOARD</h2>
+
+      <div class="leader-row"><span>1. Player One</span><strong>45</strong></div>
+      <div class="leader-row"><span>2. Player Two</span><strong>40</strong></div>
+      <div class="leader-row"><span>3. Player Three</span><strong>35</strong></div>
+      <div class="leader-row"><span>4. Player Four</span><strong>30</strong></div>
+      <div class="leader-row"><span>5. Player Five</span><strong>25</strong></div>
+    </section>
+
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- TOURNAMENT BRACKET -->
+
+<section class="section">
+  <h2>TOURNAMENT BRACKET</h2>
+
+  <div class="bracket">
+    <div class="bracket-team">MATCH 1<br>The Snowballs</div>
+    <div class="bracket-team">MATCH 2<br>The Reindeer</div>
+    <div class="bracket-team">MATCH 3<br>Frosty Crew</div>
+    <div class="bracket-team">MATCH 4<br>Candy Canes</div>
+    <div class="bracket-team">MATCH 5<br>The Elves</div>
+    <div class="bracket-team">MATCH 6<br>North Pole Crew</div>
+    <div class="bracket-team">MATCH 7<br>Snow Angels</div>
+    <div class="bracket-team">MATCH 8<br>Team Rudolph</div>
+  </div>
+</section>
+
+<div class="lower-columns">
+
+  <section class="panel">
+    <h2>FASTEST FINALS TIME</h2>
+    <div class="spotlight">
+      <div class="big">00:18</div>
+      <p>Current Record</p>
+      <strong>Team Rudolph</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>PLAYER SPOTLIGHT</h2>
+    <div class="spotlight">
+      <div class="big">45 PTS</div>
+      <p>Top Player</p>
+      <strong>Player One</strong>
+    </div>
+  </section>
+
+</div>
+
+<section class="section">
+  <h2>RECENT RESULTS</h2>
+
+  <div class="recent-result">
+    <span>The Snowballs defeated Frosty Crew</span>
+    <strong>85 - 65</strong>
+  </div>
+
+  <div class="recent-result">
+    <span>The Reindeer defeated Candy Canes</span>
+    <strong>70 - 55</strong>
+  </div>
+</section>
+
+<footer>
+  XMASFAM.VIP · REINDEER RING TOSS · CHRISTMAS 2026
+</footer>
+
+</body>
+</html>
