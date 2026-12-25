@@ -650,7 +650,7 @@ const activeCameos = new Set();
 
 function spawnRandomCameo() {
   // Enforce max 2 cameos on screen at once (and occasionally skip for natural pauses)
-  if (activeCameos.size >= 2 || Math.random() < 0.35) return;
+  if (activeCameos.size >= 2) return;
 
   // Pick a cameo not currently on screen
   const available = cameoGuests.filter((c) => !activeCameos.has(c.name));
