@@ -5,7 +5,7 @@ const nameEntry = document.getElementById("name-entry");
 const savedGame = document.getElementById("saved-game");
 const storyScene = document.getElementById("story-scene");
 
-const playerInput = document.getElementById("playerName");F
+const playerInput = document.getElementById("playerName");
 const welcome = document.getElementById("welcome");
 const savedMessage = document.getElementById("saved-message");
 const errorMessage = document.getElementById("story-error");
