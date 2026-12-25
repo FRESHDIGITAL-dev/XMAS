@@ -23,7 +23,7 @@ const nextBtn = document.getElementById("nextBtn");
 const statusDisplay = document.getElementById("playerStatus");
 const trackButtons = document.querySelectorAll(".track-pick");
 
-let currentTrack = 0;
+let currentTrack = Math.floor(Math.random() * tracks.length);
 
 function loadTrack(index) {
   currentTrack = (index + tracks.length) % tracks.length;
