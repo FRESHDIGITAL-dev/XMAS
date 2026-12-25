@@ -55,7 +55,7 @@ Oh, there's magic in the air tonight, a certain kind of breeze,
 That's lifting little elves right up above the Christmas trees!
 
 Yeah, there's magic in the air tonight, a certain kind of breeze,
-That's lifting little elves, sailing elves, right up above the Christmas trees!
+That's lifting little elves, right up above the Christmas trees!
 
 [OUTRO]
 
@@ -69,9 +69,6 @@ Things got a little breezy at the North Pole this year...`
     lyrics: `GASSY SEASON
 
 [INTRO]
-
-Hear the ring of the sleigh bells.
-But what's that smell?
 
 Yeah, check one, check two.
 Yeah, check the oven!
@@ -112,20 +109,20 @@ Frosty on the ice with a snow-gas blast!
 
 [CHORUS]
 
-Oh, it's a gassy Christmas, light up the sleigh!
+Oh, it's a gassy season, light up the sleigh!
 We got fart-cloud thrust to save the holiday!
 
 No reindeer flying, we don't even need wings,
 Just a funky turkey dinner and the power it brings!
 Toot-toot, boom! Watch the snowballs melt,
-Santa's blasting off, and toys get dealt!
+Santa's blasting off, farts and toys get dealt!
 
 Oh, it's a gassy season, light up the sleigh!
 We got fart-cloud thrust to save the holiday!
 No reindeer flying, we don't even need wings,
 Just a funky turkey dinner and the power it brings!
 Toot-toot, boom! Watch the snowballs melt,
-Santa's blasting off, and toys get dealt!
+Santa's blasting off, and farts toys get dealt!
 
 [OUTRO]
 
@@ -147,7 +144,7 @@ Scooping up the reindeer, powered by his bowels!
 
 Fire up the sleds on the icy track,
 Even turkey gas can't hold us back!
-Frosty's on the ice, Santa's got the fuel for the race—
+Frosty's on the ice, Santa's got the fuel for the race,
 Hit the booster button and we're first place!`
   }
 ];
