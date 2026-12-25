@@ -5,7 +5,7 @@ const nameEntry = document.getElementById("name-entry");
 const savedGame = document.getElementById("saved-game");
 const storyScene = document.getElementById("story-scene");
 
-const playerInput = document.getElementById("playerName");
+const playerInput = document.getElementById("playerName");F
 const welcome = document.getElementById("welcome");
 const savedMessage = document.getElementById("saved-message");
 const errorMessage = document.getElementById("story-error");
@@ -16,7 +16,7 @@ const replayButton = document.getElementById("replayButton");
 
 const sceneAct = document.getElementById("scene-act");
 const sceneNumber = document.getElementById("scene-number");
-const sceneImage = document.getElementById("scene-image");
+const sceneImage = document.getElementById("scene-image");N
 const sceneImages = document.getElementById("scene-images");
 const sceneTitle = document.getElementById("scene-title");
 const sceneText = document.getElementById("scene-text");
@@ -663,6 +663,7 @@ loadStoryScreen();
 document.getElementById("continueAct2Button")
   .addEventListener("click", () => {
     currentStory = "act2";
+    console.log("ACT 2 BUTTON:", currentStory, act2Scenes[0].title);
     currentScene = 0;
 
     document.getElementById("act1-complete").style.display = "none";
