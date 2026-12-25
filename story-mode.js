@@ -16,7 +16,7 @@ const replayButton = document.getElementById("replayButton");
 
 const sceneAct = document.getElementById("scene-act");
 const sceneNumber = document.getElementById("scene-number");
-const sceneImage = document.getElementById("scene-image");N
+const sceneImage = document.getElementById("scene-image");
 const sceneImages = document.getElementById("scene-images");
 const sceneTitle = document.getElementById("scene-title");
 const sceneText = document.getElementById("scene-text");
