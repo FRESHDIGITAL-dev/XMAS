@@ -663,7 +663,6 @@ loadStoryScreen();
 document.getElementById("continueAct2Button")
   .addEventListener("click", () => {
     currentStory = "act2";
-    console.log("ACT 2 BUTTON:", currentStory, act2Scenes[0].title);
     currentScene = 0;
 
     document.getElementById("act1-complete").style.display = "none";
