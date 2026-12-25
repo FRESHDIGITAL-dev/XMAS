@@ -650,7 +650,7 @@ const activeCameos = new Set();
 
 function spawnRandomCameo() {
   // Enforce max 2 cameos on screen at once (and occasionally skip for natural pauses)
-  if (activeCameos.size >= 2) return;
+  if (activeCameos.size >= 2 || Math.random() < 0.35) return;
 
   // Pick a cameo not currently on screen
   const available = cameoGuests.filter((c) => !activeCameos.has(c.name));
@@ -662,10 +662,6 @@ function spawnRandomCameo() {
   // Create bubble & register it in your existing floatingNotes array
   const el = document.createElement("div");
   el.className = "wall-note cameo-note";
-  el.style.opacity = "1";
-el.style.display = "block";
-el.style.zIndex = "9999";
-el.style.position = "absolute";
 
   const nameEl = document.createElement("span");
   nameEl.className = "note-name";
@@ -709,8 +705,5 @@ el.style.position = "absolute";
 }
 
 // Spawn first cameo after 3s, then check randomly every 6.5s
-setTimeout(() => {
-  console.log("CAMEO TEST RUNNING");
-  spawnRandomCameo();
-}, 3000);
+setTimeout(spawnRandomCameo, 3000);
 setInterval(spawnRandomCameo, 6500);
