@@ -95,7 +95,7 @@ const act3Scenes = [
     title: "The Final Race!",
     image: "images/act3-intro-03.png",
     speaker: "SANTA",
-    text: "You've saved the workshop and brought my reindeer home. Now it's time for one final mission. Get behind the reins, take the North Pole course, and bring Christmas home!"
+    text: "You've saved the workshop and brought my reindeer back. Now it's time for one final mission. Get behind the reins, take the North Pole course, and bring Christmas home!"
   }
 ];
 
