@@ -81,7 +81,7 @@ Word to bird, that's a turkey! They all took a bite,
 Now the whole workshop's blowing up the night!
 
 Elves on the ceiling, floating off the floor,
-Gas clouds fill the room—you can't see anymore.
+Gas clouds fill the room, you can't see anymore.
 Trying to wrap presents while hovering high,
 With a rumbling tummy and a burning tear in the eye!
 
