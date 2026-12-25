@@ -662,6 +662,10 @@ function spawnRandomCameo() {
   // Create bubble & register it in your existing floatingNotes array
   const el = document.createElement("div");
   el.className = "wall-note cameo-note";
+  el.style.opacity = "1";
+el.style.display = "block";
+el.style.zIndex = "9999";
+el.style.position = "absolute";
 
   const nameEl = document.createElement("span");
   nameEl.className = "note-name";
