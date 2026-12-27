@@ -17,7 +17,7 @@ const familySignatures = [
 ];
 
 // Locks automatically at midnight as December 26 ends (Dec 27, 2026 00:00:00)
-const WALL_LOCK_DATE = new Date(2026, 11, 27, 0, 0, 0);
+const WALL_LOCK_DATE = new Date(2027, 0, 1, 0, 0, 0);
 const isWallLocked = () => new Date() >= WALL_LOCK_DATE;
 
 // --- 1. SNOWFLAKE MENU & VIEW SWITCHER ---
